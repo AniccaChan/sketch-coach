@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SketchCoach">
+<meta name="theme-color" content="#151418">
+<title>SketchCoach — 紙筆鋼筆畫＆動漫分層臨摹教練</title>
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<div class="app">
+  <!-- LEFT SIDEBAR: Curriculum & Practice Timer -->
+  <aside class="panel left">
+    <div class="brand">
+      <div class="brand-mark">✒</div>
+      <div>
+        <h1>SketchCoach</h1>
+        <p>紙筆鋼筆畫・分層臨摹教練</p>
+      </div>
+    </div>
+
+    <div class="mode-tabs" id="modeTabs">
+      <button data-mode="drills" class="on">① 基本功</button>
+      <button data-mode="lessons">② 動漫結構</button>
+      <button data-mode="reference">③ 實圖臨摹</button>
+    </div>
+
+    <div class="section-label">
+      <span id="listTitle">線條與排線熱身</span>
+      <span class="progress-badge" id="progressBadge">0 / 4</span>
+    </div>
+
+    <div class="lesson-list" id="lessonList"></div>
+
+    <div class="upload-box" id="uploadBox" hidden>
+      <label class="upload-btn">
+        📂 匯入本機參考圖（支援拖曳）
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+
+    <!-- Practice Timer Card -->
+    <div class="timer-card">
+      <div class="timer-head">
+        <span>⏱ 紙筆練習計時</span>
+        <span class="today-stat">今日 <b id="todayMins">0</b> 分鐘</span>
+      </div>
+      <div class="timer-display" id="timerDisplay">05:00</div>
+      <div class="timer-presets" id="timerPresets">
+        <button data-sec="30">30秒</button>
+        <button data-sec="120">2分</button>
+        <button data-sec="300" class="on">5分</button>
+        <button data-sec="900">15分</button>
+        <button data-sec="0">正計時</button>
+      </div>
+      <div class="timer-actions">
+        <button id="timerToggle" class="primary">▶ 開始練習</button>
+        <button id="timerReset">↺</button>
+        <button id="markDoneBtn" title="標記本課已完成">✓ 打卡</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER STAGE: Sketchbook Canvas + Stepper + Coaching Tip -->
+  <main class="stage-wrap">
+    <header class="stage-bar">
+      <div class="stage-title">
+        <h2 id="currentTitle">直線與兩點連線</h2>
+        <span class="tag" id="currentTag">熱身・控筆</span>
+      </div>
+      <div class="stage-tools">
+        <button id="flipBtn" title="水平鏡像翻轉（檢查左右比例歪斜）">⇄ 鏡像</button>
+        <button id="zoomOutBtn" title="縮小">－</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button id="zoomInBtn" title="放大">＋</button>
+        <button id="resetViewBtn" title="重置縮放與位置 (R)">重置</button>
+      </div>
+    </header>
+
+    <!-- Interactive Paper Viewport -->
+    <div class="viewport" id="viewport">
+      <div class="paper-board" id="paperBoard">
+        <!-- SVG Layered Stage (Drills & Anime Lessons) -->
+        <svg id="vectorStage" viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg"></svg>
+        <!-- Canvas Reference Studio (Real Image Analysis) -->
+        <canvas id="refCanvas" hidden></canvas>
+        <!-- Universal Analytical Grid Overlay -->
+        <svg id="gridOverlay" viewBox="0 0 600 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- Hover Value Probe (Reference mode) -->
+      <div class="probe-badge" id="probeBadge" hidden>
+        <span class="probe-swatch" id="probeSwatch"></span>
+        <span>明度 <b id="probeLuma">82%</b></span>
+        <span class="probe-sep">·</span>
+        <span id="probeAdvice">建議：輕單向排線</span>
+      </div>
+    </div>
+
+    <!-- Bottom Coaching Card & Stepper -->
+    <footer class="coach-bar">
+      <div class="step-pills" id="stepPills"></div>
+      <div class="coach-text">
+        <div class="coach-tip" id="coachTip"></div>
+        <div class="coach-sub" id="coachSub"></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- RIGHT SIDEBAR: Layered Studio Controls -->
+  <aside class="panel right">
+    <!-- Vector Layer Controls (Modes 1 & 2) -->
+    <div id="vectorControls">
+      <div class="ctrl-group">
+        <h3>🗂 分層臨摹控制</h3>
+        <p class="ctrl-hint">自由開關各階段圖層與透明度，對照紙上草稿一步步推進。</p>
+        <div class="layer-item" data-layer="guide">
+          <div class="layer-head">
+            <label><input type="checkbox" id="chkGuide" checked> <span class="dot dot-blue"></span>輔助骨架層</label>
+            <b id="opGuideV">85%</b>
+          </div>
+          <input type="range" id="opGuide" min="0" max="100" value="85">
+        </div>
+        <div class="layer-item" data-layer="struct">
+          <div class="layer-head">
+            <label><input type="checkbox" id="chkStruct" checked> <span class="dot dot-purple"></span>結構幾何層</label>
+            <b id="opStructV">90%</b>
+          </div>
+          <input type="range" id="opStruct" min="0" max="100" value="90">
+        </div>
+        <div class="layer-item" data-layer="ink">
+          <div class="layer-head">
+            <label><input type="checkbox" id="chkInk" checked> <span class="dot dot-ink"></span>鋼筆主線層</label>
+            <b id="opInkV">100%</b>
+          </div>
+          <input type="range" id="opInk" min="0" max="100" value="100">
+        </div>
+        <div class="layer-item" data-layer="hatch">
+          <div class="layer-head">
+            <label><input type="checkbox" id="chkHatch" checked> <span class="dot dot-sepia"></span>排線陰影層</label>
+            <b id="opHatchV">95%</b>
+          </div>
+          <input type="range" id="opHatch" min="0" max="100" value="95">
+        </div>
+        <div class="quick-row">
+          <button id="presetDraft">只看骨架</button>
+          <button id="presetLine">純線稿</button>
+          <button id="presetAll">全部顯示</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <h3>✍️ 筆順動畫提示</h3>
+        <label class="toggle-row">
+          <input type="checkbox" id="chkFlow" checked>
+          <span>顯示動態運筆方向與順序</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Reference Image Analysis Controls (Mode 3) -->
+    <div id="refControls" hidden>
+      <div class="ctrl-group">
+        <h3>🔬 實圖拆解濾鏡</h3>
+        <p class="ctrl-hint">把參考圖即時轉成「線稿」或「三大明暗色塊」，紙上起稿更準。</p>
+        <div class="filter-grid" id="filterGrid">
+          <button data-filter="original" class="on">原圖</button>
+          <button data-filter="gray">灰階明暗</button>
+          <button data-filter="edges">線稿提取</button>
+          <button data-filter="poster">3階明暗塊</button>
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>對比強化</span><b id="refContrastV">100%</b></div>
+          <input type="range" id="refContrast" min="60" max="200" value="100">
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>紙面淡化（方便描圖對照）</span><b id="refAlphaV">100%</b></div>
+          <input type="range" id="refAlpha" min="15" max="100" value="100">
+        </div>
+      </div>
+    </div>
+
+    <!-- Universal Grid & Proportion Overlay Controls -->
+    <div class="ctrl-group">
+      <h3>📐 構圖輔助網格</h3>
+      <div class="filter-grid" id="gridChips">
+        <button data-grid="none">關閉</button>
+        <button data-grid="thirds" class="on">九宮格 3×3</button>
+        <button data-grid="fine">細方格 6×8</button>
+        <button data-grid="golden">對角＆中軸</button>
+      </div>
+      <div class="sl-item">
+        <div class="layer-head"><span>網格透明度</span><b id="gridOpV">45%</b></div>
+        <input type="range" id="gridOp" min="10" max="100" value="45">
+      </div>
+    </div>
+
+    <!-- Fountain Pen Paper & Checklist Tips -->
+    <div class="ctrl-group">
+      <h3>📝 紙筆自檢清單</h3>
+      <ul class="checklist" id="checklist">
+        <li>下筆前先在紙上輕點起點與終點</li>
+        <li>排線保持同一方向、起落筆輕盈</li>
+        <li>每畫 3 分鐘退後 30 公分或按鏡像檢查</li>
+        <li>高光處直接留白，不急著塗滿</li>
+      </ul>
+    </div>
+  </aside>
+  <!-- MOBILE BOTTOM NAV (shown only on <= 900px screens) -->
+  <nav class="mob-nav" id="mobNav">
+    <button data-mob="stage" class="on">🎨 畫紙</button>
+    <button data-mob="left">📚 課程・計時</button>
+    <button data-mob="right">🎛 圖層・網格</button>
+  </nav>
+</div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>

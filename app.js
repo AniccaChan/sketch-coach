@@ -1,0 +1,1019 @@
+const $ = (id) => document.getElementById(id);
+
+// ---------- Helper SVG Builders for Crisp Layered Vector Lessons ----------
+function hatchLines(x1, y1, x2, y2, count, dx = 0, dy = 0, stroke = '#6e4e37', sw = 1.15) {
+  let out = '';
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    const sx = x1 + (x2 - x1) * t;
+    const sy = y1 + (y2 - y1) * t;
+    out += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(sx + dx).toFixed(1)}" y2="${(sy + dy).toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  }
+  return out;
+}
+
+function makeStepTips(s1, s2, s3, s4) {
+  return [
+    { name: '1. 輔助骨架', layers: { guide: true, struct: false, ink: false, hatch: false }, tip: s1[0], sub: s1[1] },
+    { name: '2. 結構塊面', layers: { guide: true, struct: true,  ink: false, hatch: false }, tip: s2[0], sub: s2[1] },
+    { name: '3. 鋼筆主線', layers: { guide: false, struct: true, ink: true,  hatch: false }, tip: s3[0], sub: s3[1] },
+    { name: '4. 排線陰影', layers: { guide: false, struct: false, ink: true, hatch: true },  tip: s4[0], sub: s4[1] },
+    { name: '全部檢視',    layers: { guide: true, struct: true,  ink: true,  hatch: true },  tip: '對照全圖層檢查比例與疏密節奏', sub: '可按右上「⇄ 鏡像」快速抓出左右不對稱，或在右側微調各層透明度。' },
+  ];
+}
+
+// ---------- Mode 1: Basic Drills ----------
+const DRILLS = [
+  {
+    id: 'drill_lines',
+    title: '直線與兩點連線',
+    tag: '基本功・控筆',
+    sub: '手腕固定、手臂帶動一筆到位',
+    steps: makeStepTips(
+      ['先在紙上點出左右兩排起終點（間距約 12–15 cm）', '眼睛盯著「終點」而不是筆尖，讓大腦自動校準路徑。'],
+      ['先在紙面上方「空劃 2 次」感受手臂擺動軌跡', '鎖定手腕、改用手肘與肩膀帶動，速度保持果斷均勻。'],
+      ['落筆果斷連線，不要中途停頓或來回描補', '畫歪了就留在紙上，直接畫下一條修正，不要塗改。'],
+      ['最後練習「兩端輕、中間實」的收尖線條', '這正是之後畫動漫髮絲與衣摺最常用的鋼筆筆觸！']
+    ),
+    svg: {
+      guide: `
+        <rect x="60" y="70" width="480" height="170" fill="none" stroke="#4f94e8" stroke-dasharray="5 5" stroke-width="1.2"/>
+        <rect x="60" y="275" width="480" height="170" fill="none" stroke="#4f94e8" stroke-dasharray="5 5" stroke-width="1.2"/>
+        <rect x="60" y="480" width="480" height="170" fill="none" stroke="#4f94e8" stroke-dasharray="5 5" stroke-width="1.2"/>
+        ${[100,135,170,205].map(y => `<circle cx="88" cy="${y}" r="4" fill="#4f94e8"/><circle cx="512" cy="${y}" r="4" fill="#4f94e8"/>`).join('')}
+        ${[110,190,270,350,430,490].map(x => `<circle cx="${x}" cy="300" r="3.5" fill="#4f94e8"/><circle cx="${x-36}" cy="422" r="3.5" fill="#4f94e8"/>`).join('')}
+        <text x="68" y="60" font-size="13" fill="#3a79c9" font-weight="600">A. 水平兩點連線（手臂平移）</text>
+        <text x="68" y="265" font-size="13" fill="#3a79c9" font-weight="600">B. 45° 斜向平行線（排線基礎角度）</text>
+        <text x="68" y="470" font-size="13" fill="#3a79c9" font-weight="600">C. 輕→重→輕 筆壓變化線</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 96 100 L 500 100 M 96 170 L 500 170" stroke="#9b72d6" stroke-width="2" fill="none"/>
+        <path class="flow-anim" d="M 110 304 L 76 418 M 270 304 L 236 418 M 430 304 L 396 418" stroke="#9b72d6" stroke-width="2" fill="none"/>
+        <path class="flow-anim" d="M 95 565 C 210 515, 390 615, 505 565" stroke="#9b72d6" stroke-width="2" fill="none"/>
+      `,
+      ink: `
+        ${[100,135,170,205].map(y => `<line x1="88" y1="${y}" x2="512" y2="${y}" stroke="#201d24" stroke-width="2.1" stroke-linecap="round"/>`).join('')}
+        ${[110,190,270,350,430,490].map(x => `<line x1="${x}" y1="300" x2="${x-36}" y2="422" stroke="#201d24" stroke-width="1.9" stroke-linecap="round"/>`).join('')}
+        <path d="M 90 530 Q 300 495 510 530" fill="none" stroke="#201d24" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 90 568 Q 300 533 510 568" fill="none" stroke="#201d24" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 90 606 Q 300 571 510 606" fill="none" stroke="#201d24" stroke-width="1.1" stroke-linecap="round"/>
+      `,
+      hatch: `
+        ${hatchLines(95, 515, 485, 515, 22, -14, 24, '#8c6244', 1.1)}
+        ${hatchLines(95, 595, 485, 595, 18, -10, 26, '#8c6244', 0.95)}
+      `,
+    },
+  },
+  {
+    id: 'drill_ellipses',
+    title: '圓形與透視橢圓',
+    tag: '基本功・幾何',
+    sub: '兩圈連畫法與長短軸對齊',
+    steps: makeStepTips(
+      ['畫出外接正方形與十字中心線，確定圓的上下左右切點', '所有頭像起稿（Loomis 球體）與瞳孔都依賴圓形穩定度。'],
+      ['找出橢圓的「短軸」與「長軸」，兩軸永遠保持垂直 90°', '越靠近視平線，橢圓越扁；離視平線越遠，橢圓越圓。'],
+      ['用連續畫 2 圈的方式一氣呵成帶出圓弧，不刻意慢描', '鋼筆輕滑過紙面，第二圈自然修正第一圈的微偏差。'],
+      ['順著圓柱曲面方向加上弧形排線，體會立體轉折', '靠近邊緣處排線加密，中間留白即是受光面。']
+    ),
+    svg: {
+      guide: `
+        <rect x="85" y="75" width="180" height="180" fill="none" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.2"/>
+        <line x1="175" y1="65" x2="175" y2="265" stroke="#4f94e8" stroke-width="1"/>
+        <line x1="75" y1="165" x2="275" y2="165" stroke="#4f94e8" stroke-width="1"/>
+        <line x1="420" y1="75" x2="420" y2="265" stroke="#4f94e8" stroke-width="1.1"/>
+        ${[105,165,230].map(y => `<line x1="330" y1="${y}" x2="510" y2="${y}" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>`).join('')}
+        <line x1="120" y1="360" x2="120" y2="620" stroke="#4f94e8" stroke-dasharray="5 4"/>
+        <line x1="480" y1="360" x2="480" y2="620" stroke="#4f94e8" stroke-dasharray="5 4"/>
+        <line x1="300" y1="330" x2="300" y2="650" stroke="#4f94e8" stroke-width="1.1"/>
+      `,
+      struct: `
+        <circle class="flow-anim" cx="175" cy="165" r="88" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <ellipse cx="420" cy="105" rx="82" ry="18" fill="none" stroke="#9b72d6" stroke-width="1.4"/>
+        <ellipse cx="420" cy="165" rx="82" ry="34" fill="none" stroke="#9b72d6" stroke-width="1.4"/>
+        <ellipse cx="420" cy="230" rx="82" ry="50" fill="none" stroke="#9b72d6" stroke-width="1.4"/>
+        <path class="flow-anim" d="M 120 380 A 180 42 0 1 0 480 380" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+      `,
+      ink: `
+        <circle cx="175" cy="165" r="90" fill="none" stroke="#201d24" stroke-width="2.2"/>
+        <circle cx="176" cy="164" r="89" fill="none" stroke="#201d24" stroke-width="0.9" opacity="0.5"/>
+        <ellipse cx="420" cy="105" rx="82" ry="18" fill="none" stroke="#201d24" stroke-width="2"/>
+        <ellipse cx="420" cy="165" rx="82" ry="34" fill="none" stroke="#201d24" stroke-width="2"/>
+        <ellipse cx="420" cy="230" rx="82" ry="50" fill="none" stroke="#201d24" stroke-width="2"/>
+        <ellipse cx="300" cy="380" rx="180" ry="42" fill="none" stroke="#201d24" stroke-width="2.2"/>
+        <path d="M 120 380 L 120 595 A 180 46 0 0 0 480 595 L 480 380" fill="none" stroke="#201d24" stroke-width="2.2"/>
+      `,
+      hatch: `
+        ${[360,382,404,424,442,456,468].map((x,i) => `<line x1="${x}" y1="${414 - i*3}" x2="${x}" y2="${625 - i*4}" stroke="#8c6244" stroke-width="${1.0 + i*0.14}"/>`).join('')}
+        ${[420,455,490,525,560,595].map(y => `<path d="M 355 ${y} Q 425 ${y+16} 476 ${y-4}" fill="none" stroke="#8c6244" stroke-width="1"/>`).join('')}
+      `,
+    },
+  },
+  {
+    id: 'drill_hatching',
+    title: '鋼筆排線四階明暗',
+    tag: '鋼筆核心・排線',
+    sub: '單向 → 45°交叉 → 90°加深 → 留白',
+    steps: makeStepTips(
+      ['畫出四格相連的色階方框，建立從 1 號亮白到 4 號深暗的標尺', '鋼筆無法像鉛筆塗抹，明暗全靠「線條間距」與「疊加層數」決定。'],
+      ['記住黃金交叉角度：第二層與第一層呈 30°–45°（切忌 90° 死格子）', '菱形交錯網格最能呈現柔和細緻的皮膚與布料陰影。'],
+      ['先勾勒乾淨的方框與漸層色帶外框', '下筆輕快，讓每一條排線尾端自然提起變細。'],
+      ['逐格疊加排線：第 1 格完全留白，第 2 格單向，第 3 格交叉，第 4 格三層加密', '這四種密度就是畫 Erin 鋼筆畫時全部的明暗語彙！']
+    ),
+    svg: {
+      guide: `
+        ${[0,1,2,3].map(i => `
+          <rect x="${66 + i*122}" y="110" width="106" height="160" fill="none" stroke="#4f94e8" stroke-dasharray="4 4"/>
+          <text x="${119 + i*122}" y="96" text-anchor="middle" font-size="12" fill="#3a79c9" font-weight="600">${['1. 留白高光','2. 輕灰面','3. 交叉陰影','4. 深暗部'][i]}</text>
+        `).join('')}
+        <rect x="66" y="365" width="472" height="230" fill="none" stroke="#4f94e8" stroke-dasharray="5 5"/>
+        <text x="66" y="350" font-size="13" fill="#3a79c9" font-weight="600">連續無縫漸層排線帶（由左至右加密＋疊層）</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 205 140 L 265 240 M 330 140 L 390 240 M 390 140 L 330 240" stroke="#9b72d6" stroke-width="1.8" fill="none"/>
+        <path class="flow-anim" d="M 90 480 L 515 480" stroke="#9b72d6" stroke-width="1.8" fill="none"/>
+      `,
+      ink: `
+        ${[0,1,2,3].map(i => `<rect x="${66 + i*122}" y="110" width="106" height="160" fill="none" stroke="#201d24" stroke-width="2"/>`).join('')}
+        <rect x="66" y="365" width="472" height="230" fill="none" stroke="#201d24" stroke-width="2"/>
+      `,
+      hatch: `
+        ${hatchLines(192, 118, 286, 118, 12, -10, 144, '#5a4132', 1.1)}
+        ${hatchLines(314, 118, 408, 118, 15, -10, 144, '#4c3629', 1.15)}
+        ${hatchLines(314, 130, 314, 252, 11, 96, -24, '#4c3629', 1.05)}
+        ${hatchLines(436, 118, 532, 118, 20, -10, 144, '#2b221e', 1.25)}
+        ${hatchLines(436, 124, 436, 260, 16, 98, -26, '#2b221e', 1.15)}
+        ${hatchLines(436, 120, 436, 262, 12, 98, 22, '#2b221e', 1.0)}
+        ${Array.from({length: 56}, (_, i) => {
+          const t = i / 55;
+          const x = 115 + t * 415;
+          return `<line x1="${x.toFixed(1)}" y1="372" x2="${(x - 18).toFixed(1)}" y2="588" stroke="#362822" stroke-width="${(0.8 + t*0.8).toFixed(2)}" opacity="${(0.35 + t*0.65).toFixed(2)}"/>`;
+        }).join('')}
+        ${Array.from({length: 26}, (_, i) => {
+          const t = i / 25;
+          const x = 290 + t * 240;
+          return `<line x1="${x.toFixed(1)}" y1="376" x2="${(x + 22).toFixed(1)}" y2="584" stroke="#2e211c" stroke-width="1.05" opacity="${(0.3 + t*0.65).toFixed(2)}"/>`;
+        }).join('')}
+      `,
+    },
+  },
+  {
+    id: 'drill_sphere',
+    title: '球體五調子光影',
+    tag: '素描・立體感',
+    sub: '高光・灰面・明暗交界線・反光・投影',
+    steps: makeStepTips(
+      ['畫出圓球輪廓與左上方 45° 光線箭頭，再定出右側橢圓投影', '只要先定出光源方向，全身與臉部的陰影位置就不會混亂。'],
+      ['沿球面弧度畫出「明暗交界線」月牙弧，它永遠是最暗的一條帶', '暗部底緣保留一條「反光帶」，球體立刻會從紙面浮起來！'],
+      ['用俐落鋼筆描出受光側細線、背光側稍粗的外輪廓', '線條粗細本身就能暗示光線方向（亮面細、暗面重）。'],
+      ['順著球面弧度（Contour Hatching）排線，高光圓完全留白', '明暗交界線用三層交叉排線壓重，反光區只留輕單層排線。']
+    ),
+    svg: {
+      guide: `
+        <line x1="90" y1="95" x2="185" y2="190" stroke="#4f94e8" stroke-width="2" stroke-dasharray="6 4"/>
+        <polygon points="188,193 174,187 182,179" fill="#4f94e8"/>
+        <text x="72" y="82" font-size="13" fill="#3a79c9" font-weight="600">主光源 45°</text>
+        <line x1="60" y1="535" x2="540" y2="535" stroke="#4f94e8" stroke-dasharray="5 5"/>
+        <ellipse cx="368" cy="542" rx="150" ry="38" fill="none" stroke="#4f94e8" stroke-dasharray="5 4"/>
+      `,
+      struct: `
+        <circle cx="225" cy="265" r="32" fill="none" stroke="#9b72d6" stroke-dasharray="4 3" stroke-width="1.4"/>
+        <text x="198" y="222" font-size="11.5" fill="#7c56b8">高光留白</text>
+        <path class="flow-anim" d="M 382 195 C 395 320, 295 450, 155 445" fill="none" stroke="#9b72d6" stroke-width="2.2"/>
+        <text x="392" y="295" font-size="11.5" fill="#7c56b8">明暗交界線</text>
+        <path d="M 418 290 C 415 395, 340 475, 235 480" fill="none" stroke="#9b72d6" stroke-dasharray="4 4" stroke-width="1.4"/>
+        <text x="415" y="425" font-size="11.5" fill="#7c56b8">反光帶</text>
+      `,
+      ink: `
+        <circle cx="285" cy="340" r="165" fill="none" stroke="#201d24" stroke-width="2.3"/>
+        <ellipse cx="368" cy="542" rx="150" ry="38" fill="none" stroke="#201d24" stroke-width="1.6"/>
+      `,
+      hatch: `
+        ${Array.from({length: 18}, (_, i) => {
+          const t = i / 17;
+          const x1 = 375 - t * 210, y1 = 195 + t * 245;
+          const x2 = x1 + 42, y2 = y1 + 38;
+          return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${(x1+28).toFixed(1)} ${(y1+12).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#422f26" stroke-width="1.35"/>`;
+        }).join('')}
+        ${Array.from({length: 22}, (_, i) => {
+          const t = i / 21;
+          const x1 = 398 - t * 225, y1 = 215 + t * 255;
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x1+28).toFixed(1)}" y2="${(y1-22).toFixed(1)}" stroke="#5c4234" stroke-width="1.05" opacity="0.85"/>`;
+        }).join('')}
+        ${hatchLines(240, 522, 488, 522, 26, -16, 42, '#2d2320', 1.25)}
+        ${hatchLines(260, 530, 465, 530, 18, 18, 28, '#2d2320', 1.05)}
+      `,
+    },
+  },
+];
+
+// ---------- Mode 2: Layered Anime Portrait & Fountain-Pen Lessons ----------
+const LESSONS = [
+  {
+    id: 'anime_front',
+    title: '正面動漫頭像比例（Loomis）',
+    tag: '動漫・頭像基礎',
+    sub: '圓球＋十字線＋三庭五眼定點',
+    steps: makeStepTips(
+      ['畫一個圓作為顱骨，切出垂直中線與眉線、眼線、鼻底、下巴四條水平線', '日系美少女的下巴約從圓底往下延伸「半徑的 1/2」，臉部更顯精緻可愛。'],
+      ['從圓兩側切出太陽穴平面，在臉頰 1/2 處微轉折收進尖柔下巴', '雙眼間距約等於「一隻眼睛寬」，耳朵上緣對齊眼角、下緣對齊鼻底。'],
+      ['用鋼筆以俐落單線勾出臉頰、上粗下細的眼眶、小巧鼻點與微笑唇線', '頸部寬度約為臉寬的 1/3，鎖骨微呈淺 V 字延伸至肩膀。'],
+      ['在下巴正下方、耳後與瀏海髮尾投影處加上細密鋼筆排線', '臉頰只用極輕斜線帶出紅暈，留白越多越有日系通透感！']
+    ),
+    svg: {
+      guide: `
+        <circle cx="300" cy="260" r="145" fill="none" stroke="#4f94e8" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <line x1="300" y1="85" x2="300" y2="520" stroke="#4f94e8" stroke-width="1.3"/>
+        <line x1="120" y1="260" x2="480" y2="260" stroke="#4f94e8" stroke-dasharray="4 4"/>
+        <line x1="120" y1="315" x2="480" y2="315" stroke="#4f94e8" stroke-width="1.2"/>
+        <line x1="145" y1="378" x2="455" y2="378" stroke="#4f94e8" stroke-dasharray="4 4"/>
+        <line x1="190" y1="455" x2="410" y2="455" stroke="#4f94e8" stroke-width="1.2"/>
+        <text x="486" y="264" font-size="11" fill="#3a79c9">眉線</text>
+        <text x="486" y="319" font-size="11" fill="#3a79c9">眼線 1/2</text>
+        <text x="462" y="382" font-size="11" fill="#3a79c9">鼻底</text>
+        <text x="418" y="459" font-size="11" fill="#3a79c9">下巴</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 164 260 L 172 355 L 222 422 L 300 455 L 378 422 L 428 355 L 436 260" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <rect x="198" y="294" width="66" height="44" rx="10" fill="none" stroke="#9b72d6" stroke-dasharray="4 3"/>
+        <rect x="336" y="294" width="66" height="44" rx="10" fill="none" stroke="#9b72d6" stroke-dasharray="4 3"/>
+        <path d="M 262 455 L 258 545 M 338 455 L 342 545 M 145 585 Q 300 545 455 585" fill="none" stroke="#9b72d6" stroke-width="1.5"/>
+      `,
+      ink: `
+        <!-- Jaw & Face -->
+        <path d="M 168 278 C 168 355, 205 426, 300 454 C 395 426, 432 355, 432 278" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <path d="M 196 306 Q 230 286 264 306" fill="none" stroke="#1e1b22" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 336 306 Q 370 286 404 306" fill="none" stroke="#1e1b22" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 205 334 Q 232 340 256 333" fill="none" stroke="#1e1b22" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 344 333 Q 368 340 395 334" fill="none" stroke="#1e1b22" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="232" cy="316" rx="18" ry="21" fill="none" stroke="#1e1b22" stroke-width="2"/>
+        <ellipse cx="368" cy="316" rx="18" ry="21" fill="none" stroke="#1e1b22" stroke-width="2"/>
+        <circle cx="232" cy="317" r="7.5" fill="#1e1b22"/>
+        <circle cx="368" cy="317" r="7.5" fill="#1e1b22"/>
+        <circle cx="224" cy="308" r="4.5" fill="#faf5ea"/>
+        <circle cx="360" cy="308" r="4.5" fill="#faf5ea"/>
+        <!-- Brows, Nose, Mouth -->
+        <path d="M 194 274 Q 230 264 264 273" fill="none" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 336 273 Q 370 264 406 274" fill="none" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 298 370 L 301 376" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 278 408 Q 300 417 322 408" fill="none" stroke="#1e1b22" stroke-width="2" stroke-linecap="round"/>
+        <!-- Neck & Collarbone -->
+        <path d="M 262 446 C 262 495, 255 535, 238 552 M 338 446 C 338 495, 345 535, 362 552" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 145 588 Q 225 552 275 568 M 455 588 Q 375 552 325 568" fill="none" stroke="#1e1b22" stroke-width="2"/>
+        <!-- Flowing Hair Outline -->
+        <path d="M 152 290 C 138 180, 200 95, 300 95 C 400 95, 462 180, 448 290 C 460 395, 438 490, 405 538 M 152 290 C 140 395, 162 490, 195 538" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M 176 268 Q 225 220 262 276 Q 295 215 322 278 Q 368 220 424 268" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linecap="round"/>
+      `,
+      hatch: `
+        ${hatchLines(266, 456, 334, 456, 12, -4, 34, '#6b4c39', 1.15)}
+        ${hatchLines(272, 462, 328, 462, 8, 8, 22, '#6b4c39', 0.95)}
+        ${hatchLines(192, 355, 232, 355, 6, -5, 12, '#d87a96', 1.0)}
+        ${hatchLines(368, 355, 408, 355, 6, -5, 12, '#d87a96', 1.0)}
+        ${hatchLines(218, 298, 246, 298, 7, 0, 14, '#5a3648', 1.1)}
+        ${hatchLines(354, 298, 382, 298, 7, 0, 14, '#5a3648', 1.1)}
+      `,
+    },
+  },
+  {
+    id: 'anime_34',
+    title: '3/4 側面臉型與精靈耳',
+    tag: 'Erin 同款構圖',
+    sub: '臉頰微凸弧線與透視收縮',
+    steps: makeStepTips(
+      ['畫圓後把中軸線向右微彎偏移 1/3，建立 3/4 立體球面感', '注意：遠側（右眼）會因透視變窄約 20%，不要畫成跟左眼一樣寬！'],
+      ['遠側輪廓線在眉骨微凹、顴骨微凸、再順滑收向下巴', '精靈耳從近側耳根往後上方約 25° 延伸，耳尖略帶輕微上翹。'],
+      ['勾勒靈動大眼與側分瀏海，讓近側髮束自然垂落修飾臉頰', '下巴到耳根的顎線一筆輕帶，呈現柔美立體感。'],
+      ['在耳廓凹槽、下巴投影與後頸頭髮內側加上細緻平行排線', '這就是 Erin 兩張鋼筆畫最核心的 3/4 角度結構！']
+    ),
+    svg: {
+      guide: `
+        <circle cx="290" cy="265" r="142" fill="none" stroke="#4f94e8" stroke-dasharray="6 4" stroke-width="1.3"/>
+        <path d="M 328 126 Q 372 265 335 458" fill="none" stroke="#4f94e8" stroke-width="1.4"/>
+        <path d="M 155 305 Q 325 322 435 302" fill="none" stroke="#4f94e8" stroke-width="1.2"/>
+        <ellipse cx="212" cy="272" rx="48" ry="88" fill="none" stroke="#4f94e8" stroke-dasharray="4 4"/>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 418 255 Q 432 308 426 355 Q 408 418 335 454 L 235 412 L 208 335" fill="none" stroke="#9b72d6" stroke-width="1.9"/>
+        <polygon points="198,308 118,282 192,348" fill="none" stroke="#9b72d6" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <text x="108" y="272" font-size="11.5" fill="#7c56b8">精靈耳 25°</text>
+      `,
+      ink: `
+        <path d="M 412 252 C 424 295, 428 338, 418 368 C 402 415, 365 446, 332 454 C 275 442, 232 406, 212 355" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Pointed Elf Ear -->
+        <path d="M 206 312 C 175 296, 142 288, 114 282 C 138 312, 168 334, 206 346" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M 196 318 Q 164 308 136 294" fill="none" stroke="#1e1b22" stroke-width="1.3"/>
+        <!-- Near Eye (Left) & Foreshortened Far Eye (Right) -->
+        <path d="M 244 306 Q 282 286 316 310" fill="none" stroke="#1e1b22" stroke-width="4.2" stroke-linecap="round"/>
+        <ellipse cx="282" cy="318" rx="19" ry="22" fill="none" stroke="#1e1b22" stroke-width="2"/>
+        <circle cx="284" cy="319" r="8" fill="#1e1b22"/><circle cx="276" cy="310" r="4.5" fill="#faf5ea"/>
+        <path d="M 362 308 Q 390 290 412 308" fill="none" stroke="#1e1b22" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="388" cy="318" rx="14" ry="21" fill="none" stroke="#1e1b22" stroke-width="2"/>
+        <circle cx="390" cy="319" r="6.5" fill="#1e1b22"/><circle cx="384" cy="310" r="4" fill="#faf5ea"/>
+        <!-- Nose & Gentle Smile -->
+        <path d="M 356 364 L 364 373 L 356 376" fill="none" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 326 408 Q 348 416 368 406" fill="none" stroke="#1e1b22" stroke-width="2" stroke-linecap="round"/>
+        <!-- Silver Wavy Side Hair -->
+        <path d="M 205 280 C 175 180, 235 98, 325 104 C 415 110, 462 185, 446 290 C 460 390, 444 475, 412 528" fill="none" stroke="#1e1b22" stroke-width="2.2"/>
+        <path d="M 218 265 Q 272 205 322 276 Q 368 212 422 252" fill="none" stroke="#1e1b22" stroke-width="1.9"/>
+        <path d="M 244 422 L 244 535 M 318 450 L 326 535" fill="none" stroke="#1e1b22" stroke-width="2"/>
+      `,
+      hatch: `
+        ${hatchLines(248, 444, 314, 460, 11, -3, 38, '#6b4c39', 1.15)}
+        ${hatchLines(152, 306, 198, 324, 8, -4, 14, '#7c5a46', 1.0)}
+        ${hatchLines(248, 355, 290, 355, 7, -5, 13, '#d87a96', 1.0)}
+        ${hatchLines(376, 352, 408, 352, 5, -4, 12, '#d87a96', 1.0)}
+      `,
+    },
+  },
+  {
+    id: 'anime_eyes',
+    title: '日系大眼＆睫毛筆壓變化',
+    tag: '五官・靈魂',
+    sub: '上重下輕眼線與瞳孔明暗層次',
+    steps: makeStepTips(
+      ['先畫出一個微傾斜的平行四邊形眼框，確認眼頭低、眼尾微揚', '瞳孔佔整個眼眶約 60%，太小會顯兇、太大會失去眼白呼吸感。'],
+      ['在瞳孔內圈出 1 大 1 小兩個高光圓（留白禁區！）與中央瞳仁', '上眼皮折痕線距離上睫毛約 1/5 眼高，線條要極細輕盈。'],
+      ['上眼線中央最粗、兩端拉尖收細，眼尾順勢勾出 2–3 根上翹睫毛', '下眼線只畫中段與眼尾，眼頭留白會讓眼神看起來溫柔通透。'],
+      ['瞳孔上半部疊加垂直細排線壓暗，下半部留亮呈現寶石透光感', '下眼瞼內緣加一點極輕的投影線，眼睛立體度瞬間翻倍！']
+    ),
+    svg: {
+      guide: `
+        <polygon points="105,300 495,270 475,455 125,470" fill="none" stroke="#4f94e8" stroke-dasharray="6 4" stroke-width="1.3"/>
+        <line x1="80" y1="370" x2="520" y2="370" stroke="#4f94e8" stroke-dasharray="4 4"/>
+        <line x1="305" y1="190" x2="305" y2="540" stroke="#4f94e8" stroke-dasharray="4 4"/>
+      `,
+      struct: `
+        <ellipse cx="305" cy="378" rx="92" ry="102" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <circle cx="305" cy="382" r="34" fill="none" stroke="#9b72d6" stroke-width="1.5"/>
+        <circle cx="256" cy="330" r="24" fill="none" stroke="#9b72d6" stroke-dasharray="3 3" stroke-width="1.5"/>
+        <circle cx="348" cy="422" r="11" fill="none" stroke="#9b72d6" stroke-dasharray="3 3" stroke-width="1.4"/>
+        <path class="flow-anim" d="M 110 355 Q 305 225 495 320" fill="none" stroke="#9b72d6" stroke-width="2"/>
+      `,
+      ink: `
+        <!-- Double Eyelid & Brow -->
+        <path d="M 110 210 Q 300 165 505 215" fill="none" stroke="#1e1b22" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 160 262 Q 310 218 452 268" fill="none" stroke="#1e1b22" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Thick Sculpted Upper Lash -->
+        <path d="M 105 352 C 190 250, 385 244, 495 318 C 460 302, 390 278, 305 278 C 215 278, 155 312, 105 352 Z" fill="#1e1b22"/>
+        <!-- Outer Lashes -->
+        <path d="M 468 302 Q 505 282 528 265 M 482 315 Q 518 304 538 296 M 440 288 Q 466 262 480 245" fill="none" stroke="#1e1b22" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Lower Lid -->
+        <path d="M 155 458 Q 305 492 465 446" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 428 460 L 444 476 M 400 468 L 412 484 M 368 474 L 376 488" stroke="#1e1b22" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Iris & Pupil -->
+        <path d="M 216 322 A 92 102 0 1 0 394 322" fill="none" stroke="#1e1b22" stroke-width="3"/>
+        <circle cx="305" cy="382" r="32" fill="#231c24"/>
+        <circle cx="256" cy="330" r="24" fill="#faf5ea" stroke="#1e1b22" stroke-width="1.4"/>
+        <circle cx="348" cy="422" r="11" fill="#faf5ea" stroke="#1e1b22" stroke-width="1.2"/>
+      `,
+      hatch: `
+        ${hatchLines(224, 294, 386, 294, 22, 0, 76, '#5c3148', 1.5)}
+        ${hatchLines(232, 300, 378, 300, 14, -14, 60, '#5c3148', 1.1)}
+        ${hatchLines(238, 430, 372, 430, 14, 0, 26, '#c46a8e', 1.1)}
+        ${hatchLines(140, 286, 460, 286, 16, -6, 24, '#7d6356', 1.0)}
+      `,
+    },
+  },
+  {
+    id: 'anime_hair',
+    title: '波浪捲髮分組與留白高光',
+    tag: '鋼筆・髮絲流動',
+    sub: '先畫大絲帶塊面，再細分髮梢與天使環',
+    steps: makeStepTips(
+      ['標出頭頂「髮旋／分線點」，所有髮束都必須從這一點放射長出', '頭髮一定要高於頭骨輪廓約 1.5–2 cm，才會有蓬鬆空氣感！'],
+      ['把複雜捲髮拆成 4–5 條寬「S 形絲帶」，先確定大起伏與內彎方向', '大塊面順暢之後，畫面就已經成功 80%，切忌一開始就一根根硬畫。'],
+      ['順著絲帶邊緣以流暢長線畫出主輪廓，髮尾自然收尖並加幾縷細碎飛髮', '線條交疊處留出前後遮擋關係，捲度立體感立刻出來。'],
+      ['在髮根與髮尾轉折處順著髮流排線，中段留出一圈乾淨白帶作為「天使環高光」', '這正是 Erin 銀白捲髮在鋼筆畫中閃亮輕盈的秘訣！']
+    ),
+    svg: {
+      guide: `
+        <circle cx="300" cy="245" r="130" fill="none" stroke="#4f94e8" stroke-dasharray="5 5"/>
+        <circle cx="325" cy="112" r="7" fill="#4f94e8"/>
+        <text x="342" y="116" font-size="12" fill="#3a79c9" font-weight="600">側分髮線起點</text>
+        <path d="M 155 245 Q 300 205 445 245" fill="none" stroke="#4f94e8" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <text x="452" y="249" font-size="11" fill="#3a79c9">天使環高光帶</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 325 114 C 225 140, 165 260, 178 395 C 188 485, 130 560, 175 618" fill="none" stroke="#9b72d6" stroke-width="2.2"/>
+        <path class="flow-anim" d="M 325 114 C 410 148, 452 265, 434 402 C 420 495, 482 555, 428 620" fill="none" stroke="#9b72d6" stroke-width="2.2"/>
+        <path class="flow-anim" d="M 325 114 C 295 190, 260 255, 222 310" fill="none" stroke="#9b72d6" stroke-width="2"/>
+      `,
+      ink: `
+        <!-- Left Flowing Curl Group -->
+        <path d="M 325 106 C 212 108, 132 198, 138 330 C 144 435, 102 520, 152 605 C 185 642, 232 612, 212 565 C 194 522, 222 448, 212 360" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 212 360 C 232 455, 245 535, 206 595" fill="none" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Right Flowing Curl Group -->
+        <path d="M 325 106 C 425 115, 482 208, 472 340 C 462 442, 505 522, 448 608 C 415 645, 368 612, 392 562 C 412 518, 388 446, 396 355" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Sweeping Side Bangs -->
+        <path d="M 325 106 C 308 188, 262 268, 205 322 C 258 292, 308 245, 336 175 C 345 232, 376 286, 418 320 C 392 258, 376 190, 355 124" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+      `,
+      hatch: `
+        ${hatchLines(295, 118, 352, 122, 10, -18, 52, '#5a4842', 1.1)}
+        ${hatchLines(146, 310, 198, 325, 10, -8, 65, '#5a4842', 1.1)}
+        ${hatchLines(406, 325, 462, 312, 10, 8, 68, '#5a4842', 1.1)}
+        ${hatchLines(152, 545, 206, 558, 9, 12, 48, '#5a4842', 1.15)}
+        ${hatchLines(394, 558, 448, 545, 9, -12, 48, '#5a4842', 1.15)}
+      `,
+    },
+  },
+  {
+    id: 'anime_knit',
+    title: '針織衫摺皺＆鋼筆排線',
+    tag: '衣紋・質感',
+    sub: '受力點放射摺皺＋V字針織紋理',
+    steps: makeStepTips(
+      ['先定出雙肩、鎖骨與寬鬆領口的弧線，確認衣服是「貼在人體上」的', '露肩針織衫的重點在於領口自然滑落到上臂的柔和弧度。'],
+      ['標出腋下與手肘彎折處的「受力拉扯點」，所有布料摺皺都從這些點放射出去', '記住：厚針織布料的摺皺少而圓潤，不要畫成薄襯衫的尖銳碎摺。'],
+      ['用略帶微頓感的鋼筆線勾勒羅紋領口、厚實袖口與垂墜衣身', '衣褶暗縫處適度加粗線條，增加毛衣的厚軟份量感。'],
+      ['順著布面走勢畫出整齊的「小 V 字針織排線」，暗處再疊一層斜向陰影', '不需要整件畫滿 V 字，重點畫在轉折與暗面交界處就非常有手繪味！']
+    ),
+    svg: {
+      guide: `
+        <path d="M 110 215 Q 300 295 490 215" fill="none" stroke="#4f94e8" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <circle cx="195" cy="365" r="7" fill="#4f94e8"/>
+        <circle cx="405" cy="365" r="7" fill="#4f94e8"/>
+        <text x="115" y="369" font-size="11.5" fill="#3a79c9">拉扯受力點</text>
+        <text x="420" y="369" font-size="11.5" fill="#3a79c9">拉扯受力點</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 195 365 Q 255 410 310 435 M 195 365 Q 230 465 255 545" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <path class="flow-anim" d="M 405 365 Q 345 415 290 448 M 405 365 Q 372 470 350 555" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+      `,
+      ink: `
+        <!-- Off-shoulder Ribbed Collar -->
+        <path d="M 92 225 Q 200 288 300 322 Q 400 288 508 225" fill="none" stroke="#1e1b22" stroke-width="2.4"/>
+        <path d="M 86 262 Q 198 326 300 362 Q 402 326 514 262" fill="none" stroke="#1e1b22" stroke-width="2.2"/>
+        <!-- Sleeves & Body -->
+        <path d="M 92 225 C 72 340, 68 485, 98 615 L 188 615 L 195 375" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M 508 225 C 528 340, 532 485, 502 615 L 412 615 L 405 375" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M 195 375 C 192 475, 198 555, 205 620 L 395 620 C 402 555, 408 475, 405 375" fill="none" stroke="#1e1b22" stroke-width="2.3"/>
+        <line x1="300" y1="362" x2="300" y2="620" stroke="#1e1b22" stroke-width="2"/>
+        <circle cx="300" cy="435" r="10" fill="none" stroke="#1e1b22" stroke-width="1.8"/>
+        <circle cx="300" cy="535" r="10" fill="none" stroke="#1e1b22" stroke-width="1.8"/>
+      `,
+      hatch: `
+        ${Array.from({length: 20}, (_, i) => {
+          const t = i / 19;
+          const x = 96 + t * 408;
+          const y = 230 + Math.sin(t * Math.PI) * 90;
+          return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y+34).toFixed(1)}" stroke="#5c473b" stroke-width="1.15"/>`;
+        }).join('')}
+        ${Array.from({length: 12}, (_, r) => Array.from({length: 7}, (_, c) => {
+          const x = 212 + c * 28 + (r % 2) * 4;
+          const y = 395 + r * 19;
+          return `<path d="M ${x-5} ${y-4} L ${x} ${y+3} L ${x+5} ${y-4}" fill="none" stroke="#7a5d4b" stroke-width="1.0"/>`;
+        }).join('')).join('')}
+        ${hatchLines(198, 385, 224, 395, 7, 10, 145, '#594235', 1.05)}
+        ${hatchLines(376, 395, 402, 385, 7, -10, 145, '#594235', 1.05)}
+      `,
+    },
+  },
+];
+
+// ---------- Mode 3: Reference Tracing Studio ----------
+const REFERENCES = [
+  { id: 'ref_erin_alley',    title: 'Erin 深夜巷弄・鋼筆畫', tag: '臨摹範本・完整構圖', sub: '學習捲髮、針織紋理與巷弄透視排線', src: 'assets/erin_alley_ink.jpg' },
+  { id: 'ref_erin_intimate', title: 'Erin 親密貼近・鋼筆畫', tag: '臨摹範本・五官特寫', sub: '學習眼瞳留白、臉頰紅暈排線與手部結構', src: 'assets/erin_intimate_ink.jpg' },
+];
+
+// ---------- App State ----------
+const STORAGE_KEY = 'sketch_coach_v1';
+const saved = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } })();
+
+const S = {
+  mode: 'drills',       // 'drills' | 'lessons' | 'reference'
+  itemId: DRILLS[0].id,
+  stepIdx: 4,           // 0..4 (4 = all layers)
+  layers: { guide: true, struct: true, ink: true, hatch: true },
+  op:     { guide: 85,   struct: 90,   ink: 100,  hatch: 95 },
+  flowOn: true,
+  grid:   'thirds',
+  gridOp: 45,
+  flip:   false,
+  zoom:   1.0,
+  panX:   0,
+  panY:   0,
+  // Reference studio state
+  refFilter: 'original',
+  refContrast: 100,
+  refAlpha: 100,
+  refImg: null,
+  refOrigData: null,    // cached ImageData for fast filter switching & luma probe
+  // Progress & Timer
+  done: new Set(saved.done || []),
+  todaySecs: (saved.date === new Date().toDateString() ? (saved.todaySecs || 0) : 0),
+  timerPreset: 300,
+  timerSec: 300,
+  timerRunning: false,
+  timerHandle: null,
+};
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    done: [...S.done],
+    date: new Date().toDateString(),
+    todaySecs: S.todaySecs,
+  }));
+}
+
+// ---------- Soft WebAudio Chime for Timer Completion ----------
+function playGentleChime() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const ctx = new AC();
+  const now = ctx.currentTime;
+  [523.25, 659.25, 783.99].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    g.gain.setValueAtTime(0.0001, now + i * 0.14);
+    g.gain.linearRampToValueAtTime(0.12, now + i * 0.14 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.9);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 0.95);
+  });
+}
+
+// ---------- Render Curriculum List ----------
+function getListForMode(mode = S.mode) {
+  return mode === 'drills' ? DRILLS : mode === 'lessons' ? LESSONS : REFERENCES;
+}
+
+function renderList() {
+  const list = getListForMode();
+  const box = $('lessonList');
+  box.innerHTML = '';
+  const doneCnt = list.filter((it) => S.done.has(it.id)).length;
+  $('progressBadge').textContent = `${doneCnt} / ${list.length}`;
+  $('listTitle').textContent = S.mode === 'drills' ? '線條與排線熱身' : S.mode === 'lessons' ? '動漫五官＆頭像拆解' : '鋼筆實圖臨摹參考';
+  $('uploadBox').hidden = S.mode !== 'reference';
+
+  list.forEach((it, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'lesson-btn' + (it.id === S.itemId ? ' on' : '') + (S.done.has(it.id) ? ' done' : '');
+    btn.innerHTML = `
+      <span class="num">${S.done.has(it.id) ? '✓' : idx + 1}</span>
+      <div class="meta">
+        <div class="title">${it.title}</div>
+        <div class="sub">${it.sub}</div>
+      </div>`;
+    btn.onclick = () => {
+      selectItem(it.id);
+      if (window.innerWidth <= 900) setMobTab('stage');
+    };
+    box.appendChild(btn);
+  });
+}
+
+// ---------- Render Vector Lesson / Drill ----------
+function renderVectorItem(item) {
+  const svg = $('vectorStage');
+  svg.hidden = false;
+  $('refCanvas').hidden = true;
+  $('probeBadge').hidden = true;
+  $('vectorControls').hidden = false;
+  $('refControls').hidden = true;
+
+  svg.innerHTML = `
+    <g id="layer-guide">${item.svg.guide}</g>
+    <g id="layer-struct">${item.svg.struct}</g>
+    <g id="layer-ink">${item.svg.ink}</g>
+    <g id="layer-hatch">${item.svg.hatch}</g>
+  `;
+  applyVectorLayerStyles();
+
+  // Build step pills
+  const pills = $('stepPills');
+  pills.innerHTML = '';
+  item.steps.forEach((st, idx) => {
+    const b = document.createElement('button');
+    b.textContent = st.name;
+    if (idx === S.stepIdx) b.classList.add('on');
+    b.onclick = () => applyStep(item, idx);
+    pills.appendChild(b);
+  });
+  const curStep = item.steps[S.stepIdx] || item.steps[item.steps.length - 1];
+  $('coachTip').textContent = curStep.tip;
+  $('coachSub').textContent = curStep.sub;
+}
+
+function applyStep(item, idx) {
+  S.stepIdx = idx;
+  const st = item.steps[idx];
+  for (const k of ['guide', 'struct', 'ink', 'hatch']) {
+    S.layers[k] = !!st.layers[k];
+    const cap = k[0].toUpperCase() + k.slice(1);
+    $('chk' + cap).checked = S.layers[k];
+  }
+  applyVectorLayerStyles();
+  document.querySelectorAll('#stepPills button').forEach((b, i) => b.classList.toggle('on', i === idx));
+  $('coachTip').textContent = st.tip;
+  $('coachSub').textContent = st.sub;
+}
+
+function applyVectorLayerStyles() {
+  for (const k of ['guide', 'struct', 'ink', 'hatch']) {
+    const g = document.getElementById('layer-' + k);
+    if (!g) continue;
+    g.style.display = S.layers[k] ? '' : 'none';
+    g.style.opacity = String(S.op[k] / 100);
+  }
+  document.querySelectorAll('#vectorStage .flow-anim').forEach((el) => {
+    el.style.animationPlayState = S.flowOn ? 'running' : 'paused';
+    el.style.strokeDasharray = S.flowOn ? '9 6' : 'none';
+    el.style.strokeWidth = S.flowOn ? '2.6' : '1.4';
+    el.style.opacity = S.flowOn ? '1' : '0.45';
+  });
+}
+
+// ---------- Reference Image Analytical Studio (Real-Time Canvas Filters) ----------
+function loadReferenceItem(item) {
+  $('vectorStage').hidden = true;
+  $('refCanvas').hidden = false;
+  $('vectorControls').hidden = true;
+  $('refControls').hidden = false;
+
+  // Step coaching pills for physical-paper reference study
+  const refSteps = [
+    { name: '1. 抓大輪廓（3階塊）', filter: 'poster',   grid: 'thirds', tip: '先用「3階明暗塊＋九宮格」抓頭肩大位置與黑白比例', sub: '別急著畫五官細節！先確認頭頂、下巴、肩膀在九宮格中的落點。' },
+    { name: '2. 抽線稿對照',       filter: 'edges',    grid: 'fine',   tip: '切換「線稿提取＋細方格」，精準對照五官與髮束走向', sub: '滑鼠移到圖上可查看局部明度與建議排線密度。' },
+    { name: '3. 灰階明暗檢查',     filter: 'gray',     grid: 'golden', tip: '切到「灰階明暗」，找出畫面最亮留白與最深暗部', sub: '紙上動筆前，先把亮部（>85%明度）心裡圈出來留白。' },
+    { name: '4. 原圖細修排線',     filter: 'original', grid: 'none',   tip: '回到「原圖」精修鋼筆排線方向、眼神高光與針織細節', sub: '每隔 3 分鐘按一下「⇄ 鏡像」，立刻抓出左右臉型微偏差！' },
+  ];
+  const pills = $('stepPills');
+  pills.innerHTML = '';
+  refSteps.forEach((st, idx) => {
+    const b = document.createElement('button');
+    b.textContent = st.name;
+    if (idx === 3) b.classList.add('on');
+    b.onclick = () => {
+      document.querySelectorAll('#stepPills button').forEach((x, i) => x.classList.toggle('on', i === idx));
+      setRefFilter(st.filter);
+      setGrid(st.grid);
+      $('coachTip').textContent = st.tip;
+      $('coachSub').textContent = st.sub;
+    };
+    pills.appendChild(b);
+  });
+  $('coachTip').textContent = refSteps[3].tip;
+  $('coachSub').textContent = refSteps[3].sub;
+
+  const img = new Image();
+  img.onload = () => {
+    S.refImg = img;
+    const cv = $('refCanvas');
+    // Fit cleanly at crisp resolution (max 900px) for fast real-time Sobel/Posterize filters
+    const maxDim = 860;
+    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    cv.width = Math.round(img.naturalWidth * scale);
+    cv.height = Math.round(img.naturalHeight * scale);
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    S.refOrigData = ctx.getImageData(0, 0, cv.width, cv.height);
+    renderReferenceCanvas();
+  };
+  img.src = item.src;
+}
+
+function setRefFilter(f) {
+  S.refFilter = f;
+  document.querySelectorAll('#filterGrid button').forEach((b) => b.classList.toggle('on', b.dataset.filter === f));
+  renderReferenceCanvas();
+}
+
+function renderReferenceCanvas() {
+  if (!S.refOrigData) return;
+  const cv = $('refCanvas');
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const src = S.refOrigData;
+  const w = src.width, h = src.height;
+  const out = ctx.createImageData(w, h);
+  const sd = src.data, od = out.data;
+  const cFactor = S.refContrast / 100;
+  const alphaMix = S.refAlpha / 100; // blends toward warm cream paper (250, 245, 234)
+
+  const applyContrast = (v) => Math.max(0, Math.min(255, (v - 128) * cFactor + 128));
+
+  if (S.refFilter === 'edges') {
+    // 3x3 Sobel edge extractor rendered as crisp charcoal ink on warm cream paper
+    const lum = new Float32Array(w * h);
+    for (let i = 0, p = 0; i < lum.length; i++, p += 4) {
+      lum[i] = 0.299 * sd[p] + 0.587 * sd[p + 1] + 0.114 * sd[p + 2];
+    }
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+          od[idx] = 250; od[idx + 1] = 245; od[idx + 2] = 234; od[idx + 3] = 255;
+          continue;
+        }
+        const gx = -lum[(y-1)*w+x-1] + lum[(y-1)*w+x+1]
+                 - 2*lum[y*w+x-1]   + 2*lum[y*w+x+1]
+                 - lum[(y+1)*w+x-1] + lum[(y+1)*w+x+1];
+        const gy = -lum[(y-1)*w+x-1] - 2*lum[(y-1)*w+x] - lum[(y-1)*w+x+1]
+                 + lum[(y+1)*w+x-1]  + 2*lum[(y+1)*w+x] + lum[(y+1)*w+x+1];
+        const mag = Math.min(255, Math.hypot(gx, gy) * 0.72 * cFactor);
+        const ink = Math.max(0, 255 - mag);
+        const r = 250 * (ink / 255) + 28 * (1 - ink / 255);
+        const g = 245 * (ink / 255) + 25 * (1 - ink / 255);
+        const b = 234 * (ink / 255) + 32 * (1 - ink / 255);
+        od[idx]     = 250 * (1 - alphaMix) + r * alphaMix;
+        od[idx + 1] = 245 * (1 - alphaMix) + g * alphaMix;
+        od[idx + 2] = 234 * (1 - alphaMix) + b * alphaMix;
+        od[idx + 3] = 255;
+      }
+    }
+  } else {
+    for (let i = 0; i < sd.length; i += 4) {
+      let r = applyContrast(sd[i]);
+      let g = applyContrast(sd[i + 1]);
+      let b = applyContrast(sd[i + 2]);
+      if (S.refFilter === 'gray' || S.refFilter === 'poster') {
+        let l = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (S.refFilter === 'poster') {
+          l = l > 192 ? 246 : l > 118 ? 162 : 48;
+        }
+        r = g = b = l;
+      }
+      od[i]     = 250 * (1 - alphaMix) + r * alphaMix;
+      od[i + 1] = 245 * (1 - alphaMix) + g * alphaMix;
+      od[i + 2] = 234 * (1 - alphaMix) + b * alphaMix;
+      od[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+// ---------- Universal Grid Overlay ----------
+function setGrid(g) {
+  S.grid = g;
+  document.querySelectorAll('#gridChips button').forEach((b) => b.classList.toggle('on', b.dataset.grid === g));
+  renderGrid();
+}
+
+function renderGrid() {
+  const svg = $('gridOverlay');
+  svg.style.opacity = String(S.gridOp / 100);
+  if (S.grid === 'none') { svg.innerHTML = ''; return; }
+  let lines = '';
+  const col = '#d95b84';
+  if (S.grid === 'thirds') {
+    for (const x of [200, 400]) lines += `<line x1="${x}" y1="0" x2="${x}" y2="720" stroke="${col}" stroke-width="1.2"/>`;
+    for (const y of [240, 480]) lines += `<line x1="0" y1="${y}" x2="600" y2="${y}" stroke="${col}" stroke-width="1.2"/>`;
+    lines += `<line x1="300" y1="0" x2="300" y2="720" stroke="#4f94e8" stroke-dasharray="5 5" stroke-width="1"/>`;
+  } else if (S.grid === 'fine') {
+    for (let i = 1; i < 6; i++) lines += `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="720" stroke="${col}" stroke-width="${i === 3 ? 1.5 : 0.9}"/>`;
+    for (let j = 1; j < 8; j++) lines += `<line x1="0" y1="${j * 90}" x2="600" y2="${j * 90}" stroke="${col}" stroke-width="${j === 4 ? 1.5 : 0.9}"/>`;
+  } else if (S.grid === 'golden') {
+    lines += `<line x1="0" y1="0" x2="600" y2="720" stroke="${col}" stroke-width="1.1"/>`;
+    lines += `<line x1="600" y1="0" x2="0" y2="720" stroke="${col}" stroke-width="1.1"/>`;
+    lines += `<line x1="300" y1="0" x2="300" y2="720" stroke="#4f94e8" stroke-width="1.3"/>`;
+    lines += `<line x1="0" y1="360" x2="600" y2="360" stroke="#4f94e8" stroke-width="1.3"/>`;
+  }
+  svg.innerHTML = lines;
+}
+
+// ---------- Select Item / Switch Mode ----------
+function selectItem(id) {
+  const list = getListForMode();
+  const item = list.find((x) => x.id === id) || list[0];
+  S.itemId = item.id;
+  $('currentTitle').textContent = item.title;
+  $('currentTag').textContent = item.tag;
+  renderList();
+
+  if (S.mode === 'reference') {
+    loadReferenceItem(item);
+  } else {
+    S.stepIdx = 4;
+    for (const k of ['guide', 'struct', 'ink', 'hatch']) {
+      S.layers[k] = true;
+      $('chk' + k[0].toUpperCase() + k.slice(1)).checked = true;
+    }
+    renderVectorItem(item);
+  }
+}
+
+function setMode(mode) {
+  S.mode = mode;
+  document.querySelectorAll('#modeTabs button').forEach((b) => b.classList.toggle('on', b.dataset.mode === mode));
+  const list = getListForMode(mode);
+  selectItem(list[0].id);
+}
+
+// ---------- Pan, Zoom & Mirror Transform ----------
+function applyBoardTransform() {
+  const sx = S.flip ? -S.zoom : S.zoom;
+  $('paperBoard').style.transform = `translate(${S.panX}px, ${S.panY}px) scale(${sx}, ${S.zoom})`;
+  $('zoomVal').textContent = `${Math.round(S.zoom * 100)}%`;
+  $('flipBtn').classList.toggle('on', S.flip);
+}
+
+function resetView() {
+  S.zoom = 1.0; S.panX = 0; S.panY = 0; S.flip = false;
+  applyBoardTransform();
+}
+
+// ---------- Practice Timer ----------
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+function updateTimerUI() {
+  $('timerDisplay').textContent = fmtTime(S.timerSec);
+  $('todayMins').textContent = String(Math.floor(S.todaySecs / 60));
+  $('timerToggle').textContent = S.timerRunning ? '⏸ 暫停' : '▶ 開始練習';
+}
+
+function stopTimer() {
+  S.timerRunning = false;
+  clearInterval(S.timerHandle);
+  S.timerHandle = null;
+  updateTimerUI();
+}
+
+function toggleTimer() {
+  if (S.timerRunning) { stopTimer(); return; }
+  S.timerRunning = true;
+  updateTimerUI();
+  S.timerHandle = setInterval(() => {
+    S.todaySecs += 1;
+    if (S.timerPreset > 0) {
+      S.timerSec -= 1;
+      if (S.timerSec <= 0) {
+        S.timerSec = 0;
+        stopTimer();
+        playGentleChime();
+      }
+    } else {
+      S.timerSec += 1;
+    }
+    if (S.todaySecs % 10 === 0) persist();
+    updateTimerUI();
+  }, 1000);
+}
+
+// ---------- Event Wiring ----------
+function wireEvents() {
+  document.querySelectorAll('#modeTabs button').forEach((b) => {
+    b.onclick = () => setMode(b.dataset.mode);
+  });
+
+  // Vector layers
+  for (const k of ['guide', 'struct', 'ink', 'hatch']) {
+    const cap = k[0].toUpperCase() + k.slice(1);
+    $('chk' + cap).onchange = (e) => { S.layers[k] = e.target.checked; applyVectorLayerStyles(); };
+    $('op' + cap).oninput = (e) => {
+      S.op[k] = +e.target.value;
+      $('op' + cap + 'V').textContent = `${S.op[k]}%`;
+      applyVectorLayerStyles();
+    };
+  }
+  const setPreset = (g, s, i, h) => {
+    S.layers = { guide: g, struct: s, ink: i, hatch: h };
+    for (const k of ['guide', 'struct', 'ink', 'hatch']) $('chk' + k[0].toUpperCase() + k.slice(1)).checked = S.layers[k];
+    applyVectorLayerStyles();
+  };
+  $('presetDraft').onclick = () => setPreset(true, true, false, false);
+  $('presetLine').onclick  = () => setPreset(false, false, true, false);
+  $('presetAll').onclick   = () => setPreset(true, true, true, true);
+  $('chkFlow').onchange    = (e) => { S.flowOn = e.target.checked; applyVectorLayerStyles(); };
+
+  // Reference filters & local upload
+  document.querySelectorAll('#filterGrid button').forEach((b) => {
+    b.onclick = () => setRefFilter(b.dataset.filter);
+  });
+  $('refContrast').oninput = (e) => { S.refContrast = +e.target.value; $('refContrastV').textContent = `${S.refContrast}%`; renderReferenceCanvas(); };
+  $('refAlpha').oninput    = (e) => { S.refAlpha = +e.target.value; $('refAlphaV').textContent = `${S.refAlpha}%`; renderReferenceCanvas(); };
+
+  const addLocalFile = (file) => {
+    if (!file || !file.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    const id = 'ref_custom_' + Date.now();
+    REFERENCES.unshift({ id, title: file.name.replace(/\.[^.]+$/, ''), tag: '本機參考圖', sub: '已載入至臨摹畫室', src: url });
+    setMode('reference');
+    selectItem(id);
+  };
+  $('fileInput').onchange = (e) => addLocalFile(e.target.files[0]);
+  $('viewport').addEventListener('dragover', (e) => e.preventDefault());
+  $('viewport').addEventListener('drop', (e) => { e.preventDefault(); addLocalFile(e.dataTransfer.files[0]); });
+
+  // Grid controls
+  document.querySelectorAll('#gridChips button').forEach((b) => {
+    b.onclick = () => setGrid(b.dataset.grid);
+  });
+  $('gridOp').oninput = (e) => { S.gridOp = +e.target.value; $('gridOpV').textContent = `${S.gridOp}%`; renderGrid(); };
+
+  // Viewport Zoom / Pan / Mirror
+  $('flipBtn').onclick = () => { S.flip = !S.flip; applyBoardTransform(); };
+  $('zoomInBtn').onclick  = () => { S.zoom = Math.min(3.0, +(S.zoom + 0.15).toFixed(2)); applyBoardTransform(); };
+  $('zoomOutBtn').onclick = () => { S.zoom = Math.max(0.5, +(S.zoom - 0.15).toFixed(2)); applyBoardTransform(); };
+  $('resetViewBtn').onclick = resetView;
+
+  const vp = $('viewport');
+  let dragging = false, lx = 0, ly = 0;
+  vp.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointerup', () => { dragging = false; });
+  vp.addEventListener('pointermove', (e) => {
+    if (dragging) {
+      S.panX += e.clientX - lx;
+      S.panY += e.clientY - ly;
+      lx = e.clientX; ly = e.clientY;
+      applyBoardTransform();
+    }
+    // Reference luminance probe on hover!
+    if (S.mode === 'reference' && S.refOrigData && !dragging) {
+      const cv = $('refCanvas');
+      const rect = cv.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      if (nx >= 0 && nx <= 1 && ny >= 0 && ny <= 1) {
+        const px = Math.min(cv.width - 1, Math.max(0, Math.floor((S.flip ? 1 - nx : nx) * cv.width)));
+        const py = Math.min(cv.height - 1, Math.max(0, Math.floor(ny * cv.height)));
+        const idx = (py * cv.width + px) * 4;
+        const r = S.refOrigData.data[idx], g = S.refOrigData.data[idx + 1], b = S.refOrigData.data[idx + 2];
+        const luma = Math.round(((0.299 * r + 0.587 * g + 0.114 * b) / 255) * 100);
+        $('probeBadge').hidden = false;
+        $('probeSwatch').style.background = `rgb(${r},${g},${b})`;
+        $('probeLuma').textContent = `${luma}%`;
+        $('probeAdvice').textContent = luma >= 85 ? '建議：高光留白' : luma >= 60 ? '建議：輕單向排線' : luma >= 32 ? '建議：45° 交叉排線' : '建議：三層重疊深暗部';
+      } else {
+        $('probeBadge').hidden = true;
+      }
+    }
+  });
+  vp.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    S.zoom = Math.max(0.5, Math.min(3.0, +(S.zoom - e.deltaY * 0.001).toFixed(2)));
+    applyBoardTransform();
+  }, { passive: false });
+
+  // Mobile bottom tabs + pinch-to-zoom support
+  const appEl = document.querySelector('.app');
+  window.setMobTab = (tab) => {
+    if (appEl) appEl.dataset.mob = tab;
+    document.querySelectorAll('#mobNav button').forEach((b) => b.classList.toggle('on', b.dataset.mob === tab));
+  };
+  setMobTab('stage');
+  document.querySelectorAll('#mobNav button').forEach((b) => {
+    b.onclick = () => setMobTab(b.dataset.mob);
+  });
+
+  // Two-finger pinch-to-zoom on mobile touchscreens
+  let pinchDist0 = 0, pinchZoom0 = 1;
+  vp.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      dragging = false;
+      pinchDist0 = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY,
+      );
+      pinchZoom0 = S.zoom;
+    }
+  }, { passive: true });
+  vp.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2 && pinchDist0 > 0) {
+      e.preventDefault();
+      const d = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY,
+      );
+      S.zoom = Math.max(0.5, Math.min(3.0, +(pinchZoom0 * (d / pinchDist0)).toFixed(2)));
+      applyBoardTransform();
+    }
+  }, { passive: false });
+
+  // Timer & Check-in
+  document.querySelectorAll('#timerPresets button').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('#timerPresets button').forEach((x) => x.classList.toggle('on', x === b));
+      stopTimer();
+      S.timerPreset = +b.dataset.sec;
+      S.timerSec = S.timerPreset;
+      updateTimerUI();
+    };
+  });
+  $('timerToggle').onclick = toggleTimer;
+  $('timerReset').onclick = () => { stopTimer(); S.timerSec = S.timerPreset; updateTimerUI(); };
+  $('markDoneBtn').onclick = () => {
+    if (S.done.has(S.itemId)) S.done.delete(S.itemId); else S.done.add(S.itemId);
+    persist();
+    renderList();
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'r') resetView();
+    if (e.key === ' ') { e.preventDefault(); toggleTimer(); }
+  });
+}
+
+// ---------- Boot ----------
+wireEvents();
+renderGrid();
+updateTimerUI();
+setMode('drills');
