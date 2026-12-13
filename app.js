@@ -665,148 +665,79 @@ const LESSONS = [
   },
   {
     id: 'anime_fullbody_simple',
+    hatchUnderlay: true,
     title: '入門全身：正面自然站姿（零門檻）',
-    tag: '入門全身 ★☆☆・左右對稱',
-    sub: '5 頭身正面 A 字站姿，從火柴人一路畫到精緻鋼筆完稿',
+    tag: '入門全身 ★☆☆・Erin 同款',
+    sub: '5 頭身正面 A 字站姿＋Erin 鋼筆完稿，可透視疊圖一步步學',
     steps: [
       { name: '1. 對稱中軸＆火柴人', layers: { guide: true,  struct: false, ink: false, hatch: false }, tip: '先畫正中央鉛垂線＋5 頭身橫線，左右對稱點出肩、肘、手、膝、腳關節', sub: '雙手自然微張成「A 字」不重疊身體，是新手最容易抓準比例的姿勢！' },
       { name: '2. 幾何方塊素體',     layers: { guide: true,  struct: true,  ink: false, hatch: false }, tip: '用最簡單的幾何圖形套上去：圓頭、梯形上身、倒梯形骨盆、直圓柱四肢', sub: '把身體當成「積木」來拼，先不管衣服與頭髮，確認左右粗細對稱即可。' },
       { name: '3. 簡化服裝輪廓',     layers: { guide: false, struct: true,  ink: true,  hatch: false }, tip: '在素體外圍畫出頭髮外型、短袖圓領上衣、A 字百褶裙、長襪與瑪麗珍鞋', sub: '裙襬像小梯形自然外張，領口順著脖子畫弧線，線條越俐落越耐看！' },
-      { name: '4. 乾淨純線稿',       layers: { guide: false, struct: false, ink: true,  hatch: false }, tip: '關掉骨架與素體，單獨檢查線稿比例、左右對稱與線條粗細變化', sub: '紙上練習到這一步時，記得按一下右上角「⇄ 鏡像」檢查有沒有畫歪！' },
-      { name: '5. 鋼筆完稿（細化＋排線）', layers: { guide: false, struct: false, ink: true,  hatch: true }, tip: '加上日系大眼高光、微粉腮紅、髮絲分組、領口褶皺、百褶裙排線與腳下投影完成作品！', sub: '明暗交界處用 45° 輕快排線疊色，亮部直接留白，立刻就有鋼筆插畫完稿感！' },
-      { name: '透視疊圖檢視',       layers: { guide: true,  struct: true,  ink: true,  hatch: true }, tip: '骨架＋幾何素體直接疊在鋼筆完稿上，一眼看懂五官、衣服與人體的對應關係', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
+      { name: '4. 對照 Erin 鋼筆完稿', layers: { guide: false, struct: false, ink: false, hatch: true }, tip: '開啟完整 Erin 正面 A 字站姿鋼筆完稿，對照細節、百褶裙排線與眼神高光！', sub: '也可以把右側「排線陰影層」透明度調淡，同時開骨架層當描圖透寫台使用。' },
+      { name: '5. 透視疊圖檢視',     layers: { guide: true,  struct: true,  ink: false, hatch: true }, tip: '骨架＋幾何素體直接疊在 Erin 完稿上，一眼看懂正面對稱與衣服包覆關係！', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
     ],
     svg: {
       guide: `
-        <!-- 5-head symmetric proportion rulers -->
+        <!-- 5-head symmetric proportion rulers aligned to beginner_apose_erin.jpg -->
         ${[
-          [52,  '0 頭頂'],
-          [176, '1 下巴'],
-          [300, '2 腰線'],
+          [43,  '0 頭頂'],
+          [170, '1 下巴'],
+          [317, '2 腰線'],
           [424, '3 襠底'],
-          [548, '4 膝蓋'],
-          [672, '5 腳底'],
+          [524, '4 膝蓋'],
+          [696, '5.2 腳底'],
         ].map(([y, lbl]) => `
-          <line x1="78" y1="${y}" x2="522" y2="${y}" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.1"/>
-          <text x="528" y="${y + 4}" font-size="11" fill="#3a79c9" font-weight="600">${lbl}</text>
+          <line x1="72" y1="${y}" x2="524" y2="${y}" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.1"/>
+          <text x="530" y="${y + 4}" font-size="11" fill="#3a79c9" font-weight="600">${lbl}</text>
         `).join('')}
         <!-- Vertical symmetry axis -->
-        <line x1="300" y1="32" x2="300" y2="692" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1.2"/>
+        <line x1="300" y1="26" x2="300" y2="708" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1.2"/>
         <!-- Symmetric A-pose stick skeleton -->
-        <line class="flow-anim" x1="300" y1="114" x2="300" y2="394" stroke="#3a79c9" stroke-width="2.3"/>
-        <line x1="248" y1="212" x2="352" y2="212" stroke="#3a79c9" stroke-width="2.4"/>
-        <line x1="260" y1="394" x2="340" y2="394" stroke="#3a79c9" stroke-width="2.4"/>
+        <line class="flow-anim" x1="300" y1="108" x2="300" y2="412" stroke="#3a79c9" stroke-width="2.3"/>
+        <line x1="248" y1="210" x2="352" y2="210" stroke="#3a79c9" stroke-width="2.4"/>
+        <line x1="264" y1="412" x2="336" y2="412" stroke="#3a79c9" stroke-width="2.4"/>
         <!-- Arms (symmetric A-pose) -->
-        <polyline points="248,212 222,308 206,396" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
-        <polyline points="352,212 378,308 394,396" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <polyline points="248,210 227,308 198,387" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <polyline points="352,210 373,308 402,387" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
         <!-- Legs (straight relaxed stance) -->
-        <polyline points="268,394 274,548 276,650 264,670" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
-        <polyline points="332,394 326,548 324,650 336,670" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
+        <polyline points="270,412 272,524 275,648 274,692" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
+        <polyline points="330,412 328,524 325,648 326,692" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
         <!-- Joint dots -->
-        ${[[248,212],[352,212],[222,308],[378,308],[206,396],[394,396],[268,394],[332,394],[274,548],[326,548],[276,650],[324,650]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#faf5ea" stroke="#3a79c9" stroke-width="2.2"/>`).join('')}
+        ${[[248,210],[352,210],[227,308],[373,308],[198,387],[402,387],[270,412],[330,412],[272,524],[328,524],[275,648],[325,648]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#faf5ea" stroke="#3a79c9" stroke-width="2.2"/>`).join('')}
       `,
       struct: `
         <!-- Head sphere & front crosshair -->
-        <ellipse cx="300" cy="114" rx="52" ry="60" fill="none" stroke="#9b72d6" stroke-width="2"/>
-        <line x1="248" y1="122" x2="352" y2="122" stroke="#9b72d6" stroke-width="1.3"/>
-        <line x1="300" y1="54" x2="300" y2="174" stroke="#9b72d6" stroke-width="1.3"/>
+        <ellipse cx="300" cy="108" rx="48" ry="62" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <line x1="252" y1="124" x2="348" y2="124" stroke="#9b72d6" stroke-width="1.3"/>
+        <line x1="300" y1="46" x2="300" y2="170" stroke="#9b72d6" stroke-width="1.3"/>
         <!-- Neck cylinder -->
-        <rect x="286" y="174" width="28" height="34" rx="6" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <rect x="286" y="170" width="28" height="34" rx="6" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
         <!-- Torso trapezoid (ribcage) & Pelvis trapezoid -->
-        <polygon points="254,210 346,210 332,304 268,304" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
-        <polygon points="268,312 332,312 348,402 252,402" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="252,210 348,210 338,314 262,314" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="262,320 338,320 352,418 248,418" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
         <!-- Cylindrical arms -->
-        <path d="M 238 216 L 210 308 L 196 394 M 258 222 L 234 312 L 218 398" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
-        <path d="M 362 216 L 390 308 L 404 394 M 342 222 L 366 312 L 382 398" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <path d="M 238 214 L 214 308 L 188 386 M 258 220 L 238 310 L 208 390" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <path d="M 362 214 L 386 308 L 412 386 M 342 220 L 362 310 L 392 390" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
         <!-- Cylindrical thighs & calves -->
-        <path d="M 252 404 L 260 548 L 266 648 M 292 404 L 288 548 L 286 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
-        <path d="M 308 404 L 312 548 L 314 648 M 348 404 L 340 548 L 334 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <path d="M 248 420 L 257 524 L 265 648 M 292 420 L 288 524 L 285 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <path d="M 308 420 L 312 524 L 315 648 M 352 420 L 343 524 L 335 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
       `,
       ink: `
-        <!-- Hair Outer Silhouette (Erin-style soft wavy bob + cute elf ears) -->
-        <path d="M 244 134 L 228 139 L 245 147 M 356 134 L 372 139 L 355 147" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linejoin="round"/>
-        <path d="M 244 172 C 232 140, 234 72, 272 52 C 288 44, 312 44, 328 52 C 366 72, 368 140, 356 172 C 360 188, 346 196, 336 186 C 334 196, 322 198, 314 190 M 244 172 C 240 188, 254 196, 264 186 C 266 196, 278 198, 286 190" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Soft Layered Anime Bangs -->
-        <path d="M 252 122 C 254 96, 268 78, 280 72 C 274 88, 276 106, 284 114 C 288 94, 298 76, 304 70 C 304 88, 308 104, 316 114 C 318 96, 324 82, 330 76 C 338 90, 346 106, 348 122" fill="none" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Delicate Anime Chin & Face Contour -->
-        <path d="M 255 120 C 254 148, 274 171, 300 175 C 326 171, 346 148, 345 120" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linecap="round"/>
-        <!-- Basic Eye Lines, Nose & Gentle Smile -->
-        <path d="M 264 126 Q 277 115 290 126 M 310 126 Q 323 115 336 126" fill="none" stroke="#1e1b22" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M 268 138 Q 277 141 286 138 M 314 138 Q 323 141 332 138" fill="none" stroke="#1e1b22" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M 299 144 L 301 146 M 292 156 Q 300 162 308 156" fill="none" stroke="#1e1b22" stroke-width="1.6" stroke-linecap="round"/>
-        <!-- Neck, Collarbone & Simple Short-Sleeve Top -->
-        <path d="M 289 174 L 287 205 M 311 174 L 313 205" fill="none" stroke="#1e1b22" stroke-width="2"/>
-        <path d="M 280 204 Q 300 222 320 204" fill="none" stroke="#1e1b22" stroke-width="2"/>
-        <path d="M 280 204 L 246 212 L 218 272 Q 230 282 246 280 L 257 254 L 260 318 Q 300 322 340 318 L 343 254 L 354 280 Q 370 282 382 272 L 354 212 L 320 204" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Slender Arms & Relaxed Hands -->
-        <path d="M 224 276 L 204 388 C 198 402, 202 418, 211 416 C 216 415, 220 404, 222 394 L 224 402 C 228 402, 229 392, 224 384 L 240 280" fill="none" stroke="#1e1b22" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M 376 276 L 396 388 C 402 402, 398 418, 389 416 C 384 415, 380 404, 378 394 L 376 402 C 372 402, 371 392, 376 384 L 360 280" fill="none" stroke="#1e1b22" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Simplified Clothing & Hair Silhouette Over Mannequin -->
+        <path d="M 248 118 L 230 124 L 247 134 M 352 118 L 370 124 L 353 134" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M 244 176 C 232 136, 236 68, 272 48 C 288 42, 312 42, 328 48 C 364 68, 368 136, 356 176 C 364 194, 348 202, 336 194 M 244 176 C 236 194, 252 202, 264 194" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linecap="round"/>
+        <!-- Short-Sleeve T-Shirt & Collar Ribbon -->
+        <path d="M 282 204 Q 300 220 318 204 M 282 204 L 244 210 L 214 274 L 244 286 L 254 260 L 256 318 Q 300 322 344 318 L 346 260 L 356 286 L 386 274 L 356 210 L 318 204" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
         <!-- A-line Pleated Skirt -->
-        <path d="M 260 318 L 226 432 Q 300 446 374 432 L 340 318" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M 274 328 L 252 435 M 290 330 L 284 438 M 310 330 L 316 438 M 326 328 L 348 435" fill="none" stroke="#1e1b22" stroke-width="1.35" opacity="0.8"/>
-        <!-- Graceful Legs, Knee-High Socks & Mary-Jane Shoes -->
-        <path d="M 255 436 C 256 486, 261 524, 265 552 L 268 646 C 254 654, 248 666, 257 672 L 287 672 C 292 666, 290 654, 286 646 L 288 552 C 291 522, 293 486, 293 439" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
-        <path d="M 307 439 C 307 486, 309 522, 312 552 L 314 646 C 310 654, 308 666, 313 672 L 343 672 C 352 666, 346 654, 332 646 L 335 552 C 339 524, 344 486, 345 436" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
-        <path d="M 265 562 Q 276 567 288 562 M 312 562 Q 324 567 335 562" fill="none" stroke="#1e1b22" stroke-width="1.7"/>
-        <path d="M 262 657 Q 276 663 288 656 M 312 656 Q 324 663 338 657" fill="none" stroke="#1e1b22" stroke-width="1.5"/>
+        <path d="M 256 318 L 218 446 Q 300 458 382 446 L 344 318" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        ${[246,272,300,328,354].map(x => `<line x1="${x}" y1="326" x2="${x + (x-300)*0.24}" y2="448" stroke="#1e1b22" stroke-width="1.3" opacity="0.8"/>`).join('')}
+        <!-- Legs, Knee-High Socks & Mary-Jane Shoes -->
+        <path d="M 248 448 C 252 486, 256 512, 257 528 L 265 648 C 255 664, 254 694, 275 696 C 294 696, 294 664, 286 648 L 288 528 C 291 504, 294 476, 294 452" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 306 452 C 306 476, 309 504, 312 528 L 314 648 C 306 664, 306 696, 325 696 C 346 694, 345 664, 335 648 L 343 528 C 344 512, 348 486, 352 448" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 254 551 Q 272 558 289 551 M 311 551 Q 328 558 346 551" fill="none" stroke="#1e1b22" stroke-width="1.7"/>
       `,
       hatch: `
-        <defs>
-          <radialGradient id="erinIris" cx="50%" cy="42%" r="58%">
-            <stop offset="0%" stop-color="#2a1d24"/>
-            <stop offset="48%" stop-color="#8c4b5f"/>
-            <stop offset="86%" stop-color="#cf8ca0"/>
-            <stop offset="100%" stop-color="#4e2d39"/>
-          </radialGradient>
-        </defs>
-        <!-- Detailed Anime Eyes (Rose-Brown Irises, Double Eyelids, Lashes & Dual Highlights) -->
-        <path d="M 266 114 Q 277 109 288 113 M 312 113 Q 323 109 334 114" fill="none" stroke="#2c242b" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M 268 119 Q 277 115 286 119 M 314 119 Q 323 115 332 119" fill="none" stroke="#2c242b" stroke-width="0.9" opacity="0.7"/>
-        <ellipse cx="277" cy="130" rx="8.2" ry="8.8" fill="url(#erinIris)" stroke="#1e1b22" stroke-width="1.2"/>
-        <ellipse cx="277" cy="130" rx="3.5" ry="4.2" fill="#1d141a"/>
-        <circle cx="273" cy="125.5" r="2.7" fill="#fffdf8"/>
-        <circle cx="281" cy="134" r="1.4" fill="#fffdf8"/>
-        <ellipse cx="323" cy="130" rx="8.2" ry="8.8" fill="url(#erinIris)" stroke="#1e1b22" stroke-width="1.2"/>
-        <ellipse cx="323" cy="130" rx="3.5" ry="4.2" fill="#1d141a"/>
-        <circle cx="319" cy="125.5" r="2.7" fill="#fffdf8"/>
-        <circle cx="327" cy="134" r="1.4" fill="#fffdf8"/>
-        <!-- Soft Pink Blush Wash + Fine Blush Hatching (Erin Signature) -->
-        <ellipse cx="268" cy="145" rx="11" ry="5.5" fill="#e692a8" opacity="0.28"/>
-        <ellipse cx="332" cy="145" rx="11" ry="5.5" fill="#e692a8" opacity="0.28"/>
-        ${hatchLines(260, 143, 275, 143, 5, -2, 6, '#d16d88', 0.85)}
-        ${hatchLines(325, 143, 340, 143, 5, -2, 6, '#d16d88', 0.85)}
-        <!-- Detailed Hair Strands, Crown Parting & Angel-Ring Highlights -->
-        <path d="M 300 48 Q 282 64 268 88 M 300 48 Q 318 64 332 88 M 252 92 C 242 124, 242 154, 250 176 M 348 92 C 358 124, 358 154, 350 176" fill="none" stroke="#3a333c" stroke-width="1.15" opacity="0.75"/>
-        <path d="M 262 76 Q 280 68 294 74 M 306 74 Q 320 68 338 76" fill="none" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
-        ${hatchLines(246, 152, 260, 156, 6, 2, 24, '#5a4a44', 0.95)}
-        ${hatchLines(340, 156, 354, 152, 6, -2, 24, '#5a4a44', 0.95)}
-        <!-- Neck Cast Shadow & Collar Ribbon + Shirt Folds -->
-        ${hatchLines(289, 176, 311, 176, 8, 2, 18, '#6b4c39', 1.1)}
-        <path d="M 294 216 L 284 226 L 296 224 Z M 306 216 L 316 226 L 304 224 Z" fill="#faf5ea" stroke="#1e1b22" stroke-width="1.4" stroke-linejoin="round"/>
-        <circle cx="300" cy="218" r="3" fill="#faf5ea" stroke="#1e1b22" stroke-width="1.4"/>
-        <path d="M 264 252 Q 274 264 266 286 M 336 252 Q 326 264 334 286 M 274 304 Q 300 310 326 304" fill="none" stroke="#3a333c" stroke-width="1.1" opacity="0.7"/>
-        ${hatchLines(224, 266, 244, 274, 6, -3, 15, '#6b4c39', 1.0)}
-        ${hatchLines(356, 274, 376, 266, 6, 3, 15, '#6b4c39', 1.0)}
-        ${hatchLines(260, 296, 340, 296, 16, -3, 18, '#6b4c39', 0.85)}
-        <!-- Full Pleated Skirt Shading & Crosshatching -->
-        <path d="M 260 320 L 228 431 Q 300 444 372 431 L 340 320 Z" fill="#5b4c47" opacity="0.14"/>
-        ${hatchLines(232, 396, 368, 396, 28, -5, 36, '#4d3a32', 1.05)}
-        ${hatchLines(244, 340, 272, 340, 8, -4, 88, '#4d3a32', 0.9)}
-        ${hatchLines(288, 336, 312, 336, 7, -2, 98, '#4d3a32', 0.9)}
-        ${hatchLines(328, 340, 356, 340, 8, 4, 88, '#4d3a32', 0.9)}
-        <!-- Under-Skirt Leg Shadow, Knee Accents & Sock Shading -->
-        ${hatchLines(256, 438, 292, 438, 9, 2, 22, '#6b4c39', 1.05)}
-        ${hatchLines(308, 438, 344, 438, 9, -2, 22, '#6b4c39', 1.05)}
-        <path d="M 271 536 Q 276 540 280 536 M 320 536 Q 324 540 329 536" fill="none" stroke="#8a6c64" stroke-width="1.2" opacity="0.7"/>
-        ${hatchLines(280, 566, 287, 566, 4, 0, 78, '#6b4c39', 0.85)}
-        ${hatchLines(313, 566, 320, 566, 4, 0, 78, '#6b4c39', 0.85)}
-        <!-- Glossy Mary-Jane Shoes & Soft Ground Cast Shadow -->
-        <path d="M 255 660 Q 272 652 287 659 L 288 671 L 256 671 Z" fill="#3a2f32" opacity="0.78"/>
-        <path d="M 313 659 Q 328 652 345 660 L 344 671 L 312 671 Z" fill="#3a2f32" opacity="0.78"/>
-        <ellipse cx="268" cy="665" rx="5" ry="2.2" fill="#fffdf8" opacity="0.75"/>
-        <ellipse cx="332" cy="665" rx="5" ry="2.2" fill="#fffdf8" opacity="0.75"/>
-        <ellipse cx="300" cy="675" rx="68" ry="8" fill="#5a4b44" opacity="0.16"/>
-        ${hatchLines(244, 675, 356, 675, 22, 8, 2, '#6b4c39', 0.85)}
+        <image href="assets/beginner_apose_erin.jpg" x="30" y="0" width="540" height="720" preserveAspectRatio="xMidYMid meet"/>
       `,
     },
   },
@@ -888,7 +819,8 @@ const LESSONS = [
 // ---------- Mode 3: Reference Tracing Studio ----------
 const REFERENCES = [
   { id: 'ref_chibi_erin',    title: '★☆☆ Q 版二頭身 Erin（新手首推）', tag: '入門 ★☆☆・全身臨摹', sub: '乾淨大留白＋可愛二頭身，10 分鐘完成第一張作品', src: 'assets/beginner_chibi_erin.jpg' },
-  { id: 'ref_fullbody_erin', title: '★★☆ 簡化版全身 Erin（無背景）',   tag: '進階 ★★☆・全身臨摹', sub: '乾淨露肩針織衫＋百褶裙，專練六頭身比例與衣褶', src: 'assets/beginner_fullbody_erin.jpg' },
+  { id: 'ref_apose_erin',    title: '★☆☆ 正面 A 字站姿 Erin（入門全身）', tag: '入門 ★☆☆・左右對稱', sub: '正面自然站姿無遮擋，最適合新手練習全身比例與百褶裙', src: 'assets/beginner_apose_erin.jpg' },
+  { id: 'ref_fullbody_erin', title: '★★☆ 簡化版全身 Erin（3/4 站姿）',   tag: '進階 ★★☆・全身臨摹', sub: '乾淨露肩針織衫＋百褶裙，專練六頭身比例與衣褶', src: 'assets/beginner_fullbody_erin.jpg' },
   { id: 'ref_beg_eyes',      title: '★☆☆ 動漫眼睛 4 格練習表',         tag: '入門 ★☆☆・眉眼特寫', sub: '正面／3/4側／迷離半閉／笑彎眼，練筆壓與留白', src: 'assets/beginner_eyes.jpg' },
   { id: 'ref_beg_expr',      title: '★☆☆ Erin 4 格表情練習表',         tag: '入門 ★☆☆・喜怒哀樂', sub: '微笑／害羞／驚訝／閉眼笑，掌握眉眼嘴聯動', src: 'assets/beginner_expressions.jpg' },
   { id: 'ref_beg_hands',     title: '★★☆ 動漫手部 4 格基礎表',         tag: '進階 ★★☆・手部專攻', sub: '微張手掌／托臉／握茶杯／雙手交疊，克服畫手難關', src: 'assets/beginner_hands.jpg' },

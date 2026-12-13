@@ -24,6 +24,7 @@ def main():
         'assets/erin_alley_ink.jpg',
         'assets/erin_intimate_ink.jpg',
         'assets/beginner_chibi_erin.jpg',
+        'assets/beginner_apose_erin.jpg',
         'assets/beginner_fullbody_erin.jpg',
         'assets/beginner_eyes.jpg',
         'assets/beginner_expressions.jpg',
