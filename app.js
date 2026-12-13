@@ -204,6 +204,103 @@ const DRILLS = [
       `,
     },
   },
+  {
+    id: 'drill_curves',
+    title: 'S 形與 C 形流暢曲線',
+    tag: '入門 ★☆☆・髮絲前導',
+    sub: '從直線過渡到動漫髮絲與身體曲線',
+    steps: makeStepTips(
+      ['在紙上先點出上、中、下三個定位點，想像線條像絲帶一樣自然滑過', '畫 C 形弧線時把手腕當圓心自然擺動，不要用手指硬拗！'],
+      ['把兩條平行的 S 形曲線連起來，就變成一條有立體翻轉感的「立體絲帶」', '這跟畫動漫長髮髮束、衣服下擺的原理完全一模一樣。'],
+      ['一氣呵成從起點滑到終點，起筆與收筆輕輕提起拉尖', '線條越果斷越平滑，畫慢反而容易手抖成鋸齒。'],
+      ['在絲帶內彎折疊的背面加上短排線，立刻產生前後空間感', '每天花 2 分鐘畫滿半頁 S 形絲帶，畫頭髮速度會直接翻倍！']
+    ),
+    svg: {
+      guide: `
+        ${[130, 290, 450].map(x => `
+          <circle cx="${x}" cy="95" r="4" fill="#4f94e8"/>
+          <circle cx="${x + 35}" cy="240" r="4" fill="#4f94e8"/>
+          <circle cx="${x - 20}" cy="390" r="4" fill="#4f94e8"/>
+        `).join('')}
+        <line x1="70" y1="455" x2="530" y2="455" stroke="#4f94e8" stroke-dasharray="5 5"/>
+        <text x="72" y="72" font-size="12.5" fill="#3a79c9" font-weight="600">A. C 形與 S 形一筆拉尖曲線</text>
+        <text x="72" y="482" font-size="12.5" fill="#3a79c9" font-weight="600">B. 立體翻轉絲帶（髮束基礎）</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 130 95 C 210 155, 70 295, 110 390" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <path class="flow-anim" d="M 290 95 C 375 165, 225 305, 270 390" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <path class="flow-anim" d="M 450 95 C 530 160, 395 295, 430 390" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <path class="flow-anim" d="M 90 565 C 185 495, 265 635, 360 555 C 420 505, 475 565, 515 545" fill="none" stroke="#9b72d6" stroke-width="2"/>
+      `,
+      ink: `
+        <path d="M 130 95 C 210 155, 70 295, 110 390" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 155 100 C 232 162, 95 298, 132 392" fill="none" stroke="#1e1b22" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 290 95 C 375 165, 225 305, 270 390" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 318 98 C 402 170, 252 308, 294 392" fill="none" stroke="#1e1b22" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 450 95 C 530 160, 395 295, 430 390" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 88 552 C 180 482, 265 620, 360 542 C 420 492, 475 552, 518 532" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M 88 592 C 180 522, 265 660, 360 582 C 420 532, 475 592, 518 572" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <line x1="88" y1="552" x2="88" y2="592" stroke="#1e1b22" stroke-width="2"/>
+        <line x1="518" y1="532" x2="518" y2="572" stroke="#1e1b22" stroke-width="2"/>
+      `,
+      hatch: `
+        ${hatchLines(208, 540, 276, 588, 11, 0, 34, '#6b4c39', 1.1)}
+        ${hatchLines(418, 515, 478, 542, 9, 0, 32, '#6b4c39', 1.1)}
+      `,
+    },
+  },
+  {
+    id: 'drill_cubes',
+    title: '二點透視方塊（空間感）',
+    tag: '入門 ★☆☆・透視基礎',
+    sub: '視平線＋左右消失點，建立 3D 體塊感',
+    steps: makeStepTips(
+      ['先畫一條水平「視平線（眼睛高度）」，在左右兩端各點一個消失點 VP1、VP2', '視平線以上的方塊看得到底面，視平線以下的方塊看得到頂面。'],
+      ['先畫出最靠近你的「垂直前稜線」，再從上下兩端往左右消失點拉出收斂線', '只要所有平行邊都指回同一個消失點，方塊自然就不會畫歪！'],
+      ['用鋼筆加重方塊可見的外輪廓，內部透視輔助線保留極細或省略', '把人物頭部、胸腔、骨盆想像成旋轉的方塊，角度就再也不怕畫崩。'],
+      ['假設光源在左上，右側背光面用均勻單向排線壓暗，底部加上投影', '三個面分成「亮白、淺灰、深灰」，立體感瞬間跳出來！']
+    ),
+    svg: {
+      guide: `
+        <line x1="25" y1="300" x2="575" y2="300" stroke="#4f94e8" stroke-width="1.5"/>
+        <circle cx="48" cy="300" r="5" fill="#4f94e8"/>
+        <circle cx="552" cy="300" r="5" fill="#4f94e8"/>
+        <text x="34" y="286" font-size="11.5" fill="#3a79c9" font-weight="600">VP1 左消失點</text>
+        <text x="468" y="286" font-size="11.5" fill="#3a79c9" font-weight="600">VP2 右消失點</text>
+        <!-- Rays to lower cube -->
+        <line x1="48" y1="300" x2="310" y2="410" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="48" y1="300" x2="310" y2="575" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="552" y1="300" x2="310" y2="410" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="552" y1="300" x2="310" y2="575" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <!-- Rays to upper cube -->
+        <line x1="48" y1="300" x2="295" y2="110" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="48" y1="300" x2="295" y2="215" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="552" y1="300" x2="295" y2="110" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="552" y1="300" x2="295" y2="215" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1"/>
+      `,
+      struct: `
+        <line class="flow-anim" x1="310" y1="410" x2="310" y2="575" stroke="#9b72d6" stroke-width="2.4"/>
+        <line class="flow-anim" x1="295" y1="110" x2="295" y2="215" stroke="#9b72d6" stroke-width="2.4"/>
+        <polygon points="310,410 185,358 302,326 426,358" fill="none" stroke="#9b72d6" stroke-dasharray="4 3"/>
+      `,
+      ink: `
+        <!-- Lower Cube (below horizon: top face visible) -->
+        <polygon points="310,410 185,358 302,326 426,358" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="185,358 310,410 310,575 185,495" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <polygon points="310,410 426,358 426,495 310,575" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Upper Cube (above horizon: bottom face visible) -->
+        <polygon points="295,110 205,152 205,235 295,215" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="295,110 385,152 385,235 295,215" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="205,235 295,215 385,235 295,258" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linejoin="round"/>
+      `,
+      hatch: `
+        ${hatchLines(316, 412, 420, 366, 15, 0, 140, '#4f3a2e', 1.2)}
+        ${hatchLines(316, 430, 316, 560, 10, 106, -54, '#4f3a2e', 1.0)}
+        ${hatchLines(300, 118, 380, 156, 11, 0, 74, '#5a4437', 1.1)}
+        ${hatchLines(220, 236, 370, 236, 14, -8, 18, '#382a23', 1.1)}
+      `,
+    },
+  },
 ];
 
 // ---------- Mode 2: Layered Anime Portrait & Fountain-Pen Lessons ----------
@@ -468,12 +565,114 @@ const LESSONS = [
       `,
     },
   },
+  {
+    id: 'anime_chibi',
+    title: 'Q 版二頭身比例（新手首選）',
+    tag: '入門 ★☆☆・10分鐘完稿',
+    sub: '頭:身 = 1:1，圓潤大頭超有成就感',
+    steps: makeStepTips(
+      ['畫出上下兩個一樣高的等分框：上半部是圓滾滾的大頭，下半部是小小身體', 'Q 版人物的可愛秘訣就是「頭超大、五官集中偏低、手腳圓短」！'],
+      ['頭部的臉頰往下微鼓像麻糬，身體簡化成「小梯形上衣＋A 字百褶裙＋兩根小柱子腿」', '不需要畫鎖骨或複雜關節，比例容錯率超高，新手畫完立刻超可愛！'],
+      ['用圓潤流暢的鋼筆線描出大眼、小微笑、蓬鬆捲髮與雙手捧杯子', '把頭的外框線畫得稍微明顯一點，Q 版角色會像貼紙一樣俐落可愛。'],
+      ['只在百褶裙、臉頰紅暈與腳底小投影加上簡單排線即可完成', '切記 Q 版不要疊太多厚重陰影，保持乾淨留白最耐看！']
+    ),
+    svg: {
+      guide: `
+        <line x1="95" y1="85" x2="505" y2="85" stroke="#4f94e8" stroke-dasharray="5 4"/>
+        <line x1="95" y1="365" x2="505" y2="365" stroke="#4f94e8" stroke-width="1.4"/>
+        <line x1="95" y1="645" x2="505" y2="645" stroke="#4f94e8" stroke-dasharray="5 4"/>
+        <line x1="300" y1="70" x2="300" y2="660" stroke="#4f94e8" stroke-dasharray="4 4"/>
+        <text x="512" y="230" font-size="12" fill="#3a79c9" font-weight="600">1 頭高</text>
+        <text x="512" y="510" font-size="12" fill="#3a79c9" font-weight="600">1 身高</text>
+        <circle cx="300" cy="225" r="132" fill="none" stroke="#4f94e8" stroke-dasharray="5 4"/>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 225 365 L 200 475 L 400 475 L 375 365 Z" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <path d="M 218 475 L 204 548 L 396 548 L 382 475 Z" fill="none" stroke="#9b72d6" stroke-dasharray="4 3"/>
+        <rect x="242" y="548" width="42" height="92" rx="18" fill="none" stroke="#9b72d6"/>
+        <rect x="316" y="548" width="42" height="92" rx="18" fill="none" stroke="#9b72d6"/>
+      `,
+      ink: `
+        <!-- Chibi Head & Elf Ears -->
+        <path d="M 186 228 C 180 302, 224 358, 300 358 C 376 358, 420 302, 414 228" fill="none" stroke="#1e1b22" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 184 252 L 138 238 L 182 280 M 416 252 L 462 238 L 418 280" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Big Sparkly Chibi Eyes -->
+        <ellipse cx="242" cy="264" rx="26" ry="30" fill="none" stroke="#1e1b22" stroke-width="3.2"/>
+        <ellipse cx="358" cy="264" rx="26" ry="30" fill="none" stroke="#1e1b22" stroke-width="3.2"/>
+        <circle cx="244" cy="266" r="13" fill="#1e1b22"/><circle cx="234" cy="254" r="7" fill="#faf5ea"/>
+        <circle cx="356" cy="266" r="13" fill="#1e1b22"/><circle cx="346" cy="254" r="7" fill="#faf5ea"/>
+        <path d="M 288 318 Q 300 328 312 318" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Fluffy Wavy Chibi Hair -->
+        <path d="M 162 265 C 148 155, 212 88, 300 88 C 388 88, 452 155, 438 265 C 446 318, 428 356, 398 372 M 162 265 C 154 318, 172 356, 202 372" fill="none" stroke="#1e1b22" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 185 215 Q 235 168 268 220 Q 300 165 332 220 Q 365 168 415 215" fill="none" stroke="#1e1b22" stroke-width="2"/>
+        <!-- Oversized Cardigan, Cup & Pleated Skirt -->
+        <path d="M 226 362 C 198 386, 188 450, 202 485 L 254 485 M 374 362 C 402 386, 412 450, 398 485 L 346 485" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <rect x="268" y="408" width="64" height="62" rx="8" fill="#faf5ea" stroke="#1e1b22" stroke-width="2.2"/>
+        <path d="M 218 485 L 204 548 L 396 548 L 382 485 Z" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Cute Chibi Legs & Shoes -->
+        <path d="M 250 548 L 248 618 Q 246 642 272 642 Q 290 642 288 618 L 284 548" fill="none" stroke="#1e1b22" stroke-width="2.2"/>
+        <path d="M 316 548 L 312 618 Q 310 642 328 642 Q 354 642 352 618 L 350 548" fill="none" stroke="#1e1b22" stroke-width="2.2"/>
+      `,
+      hatch: `
+        ${hatchLines(214, 492, 386, 492, 16, -6, 52, '#3d302a', 1.3)}
+        ${hatchLines(198, 298, 232, 298, 5, -4, 12, '#d87a96', 1.1)}
+        ${hatchLines(368, 298, 402, 298, 5, -4, 12, '#d87a96', 1.1)}
+        ${hatchLines(225, 646, 375, 646, 14, -10, 12, '#6e5749', 1.0)}
+      `,
+    },
+  },
+  {
+    id: 'anime_hands',
+    title: '手部「連指手套」簡化結構法',
+    tag: '入門 ★☆☆・攻克畫手',
+    sub: '先畫梯形手掌＋四指手套塊，最後才切手指',
+    steps: makeStepTips(
+      ['畫手最忌諱「一根一根接出來」！先畫一個微扁五邊形當手掌，長度≈中指長度', '大拇指根部是一個獨立的「小三角形肉墊」，長在手掌側面而不是底部。'],
+      ['把四根手指先合併成一塊「連指手套」大形狀，確認外緣弧線（中指最高、小指最低）', '手指關節與指尖全都在三條平行的「扇形弧線」上，不會畫成長短失調。'],
+      ['沿著手套大塊切分出食指、中指、無名指與小指，指縫處留出微小 Y 字轉折', '女生動漫手部線條要纖細柔和，指尖微收圓潤、關節處輕輕帶過即可。'],
+      ['只在手掌心窩、指縫交界與手腕內側加上極輕的短排線', '畫完這一課，再去臨摹「③ 實圖臨摹 → 手部基礎 4 格表」會瞬間開竅！']
+    ),
+    svg: {
+      guide: `
+        <polygon points="215,540 198,370 295,345 388,372 372,540" fill="none" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.4"/>
+        <path d="M 150 225 Q 300 120 445 240" fill="none" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.3"/>
+        <path d="M 178 295 Q 300 222 418 308" fill="none" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1.1"/>
+        <text x="415" y="182" font-size="11.5" fill="#3a79c9">指尖扇形弧</text>
+        <text x="396" y="458" font-size="11.5" fill="#3a79c9">手掌 1 : 中指 1</text>
+      `,
+      struct: `
+        <path class="flow-anim" d="M 198 370 L 188 188 Q 295 128 408 215 L 388 372 Z" fill="none" stroke="#9b72d6" stroke-width="1.9"/>
+        <polygon points="198,370 112,355 178,492 215,540" fill="none" stroke="#9b72d6" stroke-dasharray="4 3" stroke-width="1.6"/>
+        <text x="86" y="344" font-size="11.5" fill="#7c56b8">拇指三角塊</text>
+      `,
+      ink: `
+        <!-- Wrist & Palm -->
+        <path d="M 225 650 L 218 545 C 185 505, 162 458, 128 386 C 118 362, 140 344, 158 362 L 204 420" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Index, Middle, Ring, Pinky -->
+        <path d="M 204 420 L 198 365 L 182 215 C 180 192, 212 190, 216 212 L 236 350" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M 236 350 L 258 175 C 260 152, 294 154, 294 176 L 288 348" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M 288 348 L 326 192 C 330 170, 362 178, 356 200 L 336 362" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M 336 362 L 384 242 C 392 222, 418 234, 410 256 L 378 388 C 386 458, 378 518, 358 552 L 352 650" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Palm Creases -->
+        <path d="M 228 418 Q 292 405 348 426 M 242 456 Q 288 475 304 522" fill="none" stroke="#1e1b22" stroke-width="1.3" opacity="0.7"/>
+      `,
+      hatch: `
+        ${hatchLines(224, 540, 256, 548, 7, -6, 75, '#6b4c39', 1.05)}
+        ${hatchLines(340, 385, 372, 392, 6, -4, 95, '#6b4c39', 1.0)}
+        ${hatchLines(228, 344, 344, 360, 10, -4, 20, '#6b4c39', 0.95)}
+      `,
+    },
+  },
 ];
 
 // ---------- Mode 3: Reference Tracing Studio ----------
 const REFERENCES = [
-  { id: 'ref_erin_alley',    title: 'Erin 深夜巷弄・鋼筆畫', tag: '臨摹範本・完整構圖', sub: '學習捲髮、針織紋理與巷弄透視排線', src: 'assets/erin_alley_ink.jpg' },
-  { id: 'ref_erin_intimate', title: 'Erin 親密貼近・鋼筆畫', tag: '臨摹範本・五官特寫', sub: '學習眼瞳留白、臉頰紅暈排線與手部結構', src: 'assets/erin_intimate_ink.jpg' },
+  { id: 'ref_chibi_erin',    title: '★☆☆ Q 版二頭身 Erin（新手首推）', tag: '入門 ★☆☆・全身臨摹', sub: '乾淨大留白＋可愛二頭身，10 分鐘完成第一張作品', src: 'assets/beginner_chibi_erin.jpg' },
+  { id: 'ref_beg_eyes',      title: '★☆☆ 動漫眼睛 4 格練習表',         tag: '入門 ★☆☆・眉眼特寫', sub: '正面／3/4側／迷離半閉／笑彎眼，練筆壓與留白', src: 'assets/beginner_eyes.jpg' },
+  { id: 'ref_beg_expr',      title: '★☆☆ Erin 4 格表情練習表',         tag: '入門 ★☆☆・喜怒哀樂', sub: '微笑／害羞／驚訝／閉眼笑，掌握眉眼嘴聯動', src: 'assets/beginner_expressions.jpg' },
+  { id: 'ref_beg_hands',     title: '★★☆ 動漫手部 4 格基礎表',         tag: '進階 ★★☆・手部專攻', sub: '微張手掌／托臉／握茶杯／雙手交疊，克服畫手難關', src: 'assets/beginner_hands.jpg' },
+  { id: 'ref_erin_intimate', title: '★★☆ Erin 親密貼近・鋼筆畫',       tag: '進階 ★★☆・五官特寫', sub: '學習眼神高光、臉頰紅暈排線與手托臉頰構圖', src: 'assets/erin_intimate_ink.jpg' },
+  { id: 'ref_erin_alley',    title: '★★★ Erin 深夜巷弄・鋼筆畫',       tag: '挑戰 ★★★・完整場景', sub: '綜合運用捲髮、針織紋理與巷弄透視建築排線', src: 'assets/erin_alley_ink.jpg' },
 ];
 
 // ---------- App State ----------

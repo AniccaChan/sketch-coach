@@ -20,15 +20,22 @@ def main():
     css  = open(os.path.join(BASE, 'styles.css'), encoding='utf-8').read()
     js   = open(os.path.join(BASE, 'app.js'), encoding='utf-8').read()
 
-    uri_alley    = img_to_data_uri(os.path.join(BASE, 'assets', 'erin_alley_ink.jpg'))
-    uri_intimate = img_to_data_uri(os.path.join(BASE, 'assets', 'erin_intimate_ink.jpg'))
-
-    js_inlined = (js
-        .replace("'assets/erin_alley_ink.jpg'", repr(uri_alley))
-        .replace("'assets/erin_intimate_ink.jpg'", repr(uri_intimate)))
+    imgs = [
+        'assets/erin_alley_ink.jpg',
+        'assets/erin_intimate_ink.jpg',
+        'assets/beginner_chibi_erin.jpg',
+        'assets/beginner_eyes.jpg',
+        'assets/beginner_expressions.jpg',
+        'assets/beginner_hands.jpg',
+    ]
+    js_inlined = js
+    for rel in imgs:
+        p = os.path.join(BASE, rel.replace('/', os.sep))
+        if os.path.isfile(p):
+            js_inlined = js_inlined.replace(f"'{rel}'", repr(img_to_data_uri(p)))
 
     out_html = html.replace('<link rel="stylesheet" href="styles.css?v=3">', f'<style>\n{css}\n</style>')
-    out_html = out_html.replace('<script src="app.js?v=3"></script>', f'<script>\n{js_inlined}\n</script>')
+    out_html = out_html.replace('<script src="app.js?v=4"></script>', f'<script>\n{js_inlined}\n</script>')
 
     out_path = os.path.join(BASE, 'SketchCoach-Offline.html')
     with open(out_path, 'w', encoding='utf-8') as f:
