@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="SketchCoach">
 <meta name="theme-color" content="#151418">
 <title>SketchCoach — 紙筆鋼筆畫＆動漫分層臨摹教練</title>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <div class="app">
@@ -24,9 +24,10 @@
 
     <div class="mode-tabs" id="modeTabs">
       <button data-mode="drills" class="on">① 基本功</button>
-      <button data-mode="lessons">② 動漫結構</button>
+      <button data-mode="lessons">② 結構拆解</button>
       <button data-mode="reference">③ 實圖臨摹</button>
       <button data-mode="lab">④ 互動教具</button>
+      <button data-mode="theory" class="tab-theory">⑤ 畫風心法（80/20 核心學科）</button>
     </div>
 
     <div class="section-label">
@@ -43,24 +44,32 @@
       </label>
     </div>
 
-    <!-- Practice Timer Card -->
-    <div class="timer-card">
-      <div class="timer-head">
-        <span>⏱ 紙筆練習計時</span>
-        <span class="today-stat">今日 <b id="todayMins">0</b> 分鐘</span>
+    <!-- Practice Timer Card (Compact by default to give more room to lessons) -->
+    <div class="timer-card collapsed" id="timerCard">
+      <div class="timer-compact-row">
+        <button id="timerCollapseBtn" class="timer-mini-btn" title="展開／收合計時設定">⏱ <b id="timerMiniDisplay">05:00</b> <span class="caret">▴</span></button>
+        <div class="timer-mini-actions">
+          <button id="timerToggleMini" class="primary" title="開始／暫停">▶</button>
+          <button id="markDoneBtn" title="標記本課已完成">✓ 打卡</button>
+        </div>
       </div>
-      <div class="timer-display" id="timerDisplay">05:00</div>
-      <div class="timer-presets" id="timerPresets">
-        <button data-sec="30">30秒</button>
-        <button data-sec="120">2分</button>
-        <button data-sec="300" class="on">5分</button>
-        <button data-sec="900">15分</button>
-        <button data-sec="0">正計時</button>
-      </div>
-      <div class="timer-actions">
-        <button id="timerToggle" class="primary">▶ 開始練習</button>
-        <button id="timerReset">↺</button>
-        <button id="markDoneBtn" title="標記本課已完成">✓ 打卡</button>
+      <div class="timer-expand">
+        <div class="timer-head">
+          <span>紙筆練習計時</span>
+          <span class="today-stat">今日 <b id="todayMins">0</b> 分鐘</span>
+        </div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div class="timer-presets" id="timerPresets">
+          <button data-sec="30">30秒</button>
+          <button data-sec="120">2分</button>
+          <button data-sec="300" class="on">5分</button>
+          <button data-sec="900">15分</button>
+          <button data-sec="0">正計時</button>
+        </div>
+        <div class="timer-actions">
+          <button id="timerToggle" class="primary">▶ 開始練習</button>
+          <button id="timerReset">↺ 重置</button>
+        </div>
       </div>
     </div>
   </aside>
@@ -72,7 +81,7 @@
         <h2 id="currentTitle">直線與兩點連線</h2>
         <span class="tag" id="currentTag">熱身・控筆</span>
       </div>
-      <div class="stage-tools">
+      <div class="stage-tools" id="stageTools">
         <button id="flipBtn" title="水平鏡像翻轉（檢查左右比例歪斜）">⇄ 鏡像</button>
         <button id="zoomOutBtn" title="縮小">－</button>
         <span class="zoom-val" id="zoomVal">100%</span>
@@ -80,6 +89,9 @@
         <button id="resetViewBtn" title="重置縮放與位置 (R)">重置</button>
       </div>
     </header>
+
+    <!-- Theory Book Reader (Mode 5: 80/20 Core Drawing Principles) -->
+    <article class="theory-stage" id="theoryStage" hidden></article>
 
     <!-- Interactive Paper Viewport -->
     <div class="viewport" id="viewport">
@@ -248,6 +260,20 @@
       </div>
     </div>
 
+    <!-- Theory Companion Sidebar (Mode 5) -->
+    <div id="theoryControls" hidden>
+      <div class="ctrl-group">
+        <h3>📌 本章必背口訣（20% 核心）</h3>
+        <ul class="th-mantra-list" id="theoryMantras"></ul>
+      </div>
+      <div class="ctrl-group">
+        <h3>🎯 立刻套用到實戰練習</h3>
+        <p class="ctrl-hint">看完心法馬上動筆 5 分鐘，記憶留存率直接翻倍！</p>
+        <div class="th-jump-list" id="theoryJumps"></div>
+      </div>
+    </div>
+
+    <div id="drawSideExtras">
     <!-- Universal Grid & Proportion Overlay Controls -->
     <div class="ctrl-group">
       <h3>📐 構圖輔助網格</h3>
@@ -273,6 +299,7 @@
         <li>高光處直接留白，不急著塗滿</li>
       </ul>
     </div>
+    </div>
   </aside>
   <!-- MOBILE BOTTOM NAV (shown only on <= 900px screens) -->
   <nav class="mob-nav" id="mobNav">
@@ -282,6 +309,7 @@
   </nav>
 </div>
 
-<script src="app.js?v=11"></script>
+<script src="theory.js?v=1"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

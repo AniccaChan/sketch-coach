@@ -834,6 +834,9 @@ const LABS = [
   { id: 'lab_persp',  title: '📐 互動透視實驗室（1點／2點）', tag: '互動教具・拖曳方塊', sub: '自由拖曳消失點、視平線與立體方塊，即時觀察透視變化' },
 ];
 
+// ---------- Mode 5: 80/20 Core Drawing Principles (Theory Book) ----------
+const THEORY = window.THEORY_CHAPTERS || [];
+
 // ---------- App State ----------
 const STORAGE_KEY = 'sketch_coach_v1';
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } })();
@@ -913,7 +916,11 @@ function playGentleChime() {
 
 // ---------- Render Curriculum List ----------
 function getListForMode(mode = S.mode) {
-  return mode === 'drills' ? DRILLS : mode === 'lessons' ? LESSONS : mode === 'reference' ? REFERENCES : LABS;
+  if (mode === 'drills') return DRILLS;
+  if (mode === 'lessons') return LESSONS;
+  if (mode === 'reference') return REFERENCES;
+  if (mode === 'lab') return LABS;
+  return THEORY;
 }
 
 function renderList() {
@@ -922,10 +929,36 @@ function renderList() {
   box.innerHTML = '';
   const doneCnt = list.filter((it) => S.done.has(it.id)).length;
   $('progressBadge').textContent = `${doneCnt} / ${list.length}`;
-  $('listTitle').textContent = S.mode === 'drills' ? '線條與排線熱身' : S.mode === 'lessons' ? '動漫五官＆頭像拆解' : S.mode === 'reference' ? '鋼筆實圖臨摹參考' : '互動 3D 與透視教具';
+  const titles = {
+    drills: '線條與排線熱身',
+    lessons: '動漫結構分層拆解',
+    reference: '鋼筆實圖臨摹參考',
+    lab: '互動 3D 與透視教具',
+    theory: '日系鋼筆畫・80/20 心法',
+  };
+  $('listTitle').textContent = titles[S.mode] || '';
   $('uploadBox').hidden = S.mode !== 'reference';
 
+  const groupLabel = (it, idx) => {
+    if (S.mode === 'lessons') {
+      if (idx === 0) return '頭像、五官與材質';
+      if (idx === 5) return '全身比例、姿勢與手部';
+    }
+    if (S.mode === 'reference') {
+      if (idx === 0) return '入門臨摹 ★☆☆';
+      if (it.id === 'ref_fullbody_erin') return '進階＆完整場景 ★★☆～★★★';
+    }
+    return null;
+  };
+
   list.forEach((it, idx) => {
+    const gl = groupLabel(it, idx);
+    if (gl) {
+      const h = document.createElement('div');
+      h.className = 'list-group-head';
+      h.textContent = gl;
+      box.appendChild(h);
+    }
     const btn = document.createElement('button');
     btn.className = 'lesson-btn' + (it.id === S.itemId ? ' on' : '') + (S.done.has(it.id) ? ' done' : '');
     btn.innerHTML = `
@@ -942,8 +975,76 @@ function renderList() {
   });
 }
 
+function setStageShellMode(isTheory) {
+  $('viewport').hidden = isTheory;
+  $('stageTools').hidden = isTheory;
+  $('theoryStage').hidden = !isTheory;
+  $('theoryControls').hidden = !isTheory;
+  $('drawSideExtras').hidden = isTheory;
+}
+
+// ---------- Mode 5: Render Theory Chapter ----------
+function loadTheoryChapter(item) {
+  setStageShellMode(true);
+  $('vectorControls').hidden = true;
+  $('refControls').hidden = true;
+  $('labControls').hidden = true;
+
+  const st = $('theoryStage');
+  st.innerHTML = `<div class="theory-sheet">${item.body}</div>`;
+  st.scrollTop = 0;
+
+  // Companion right sidebar: mantras + practice jump buttons
+  const ul = $('theoryMantras');
+  ul.innerHTML = (item.mantras || []).map((m) => `<li>${m}</li>`).join('');
+  const jumps = $('theoryJumps');
+  jumps.innerHTML = '';
+  (item.practice || []).forEach((p) => {
+    const b = document.createElement('button');
+    b.className = 'th-jump-btn';
+    b.textContent = '→ ' + p.label;
+    b.onclick = () => {
+      setMode(p.mode);
+      selectItem(p.id);
+      if (window.innerWidth <= 900) setMobTab('stage');
+    };
+    jumps.appendChild(b);
+  });
+
+  // Footer chapter navigation pills
+  const idx = THEORY.findIndex((x) => x.id === item.id);
+  const pills = $('stepPills');
+  pills.innerHTML = '';
+  if (idx > 0) {
+    const prev = document.createElement('button');
+    prev.textContent = '← 上一章';
+    prev.onclick = () => selectItem(THEORY[idx - 1].id);
+    pills.appendChild(prev);
+  }
+  if (idx < THEORY.length - 1) {
+    const next = document.createElement('button');
+    next.className = 'on';
+    next.textContent = '下一章 →';
+    next.onclick = () => selectItem(THEORY[idx + 1].id);
+    pills.appendChild(next);
+  }
+  const doneBtn = document.createElement('button');
+  doneBtn.textContent = S.done.has(item.id) ? '✓ 本章已讀完' : '✓ 標記已讀';
+  doneBtn.onclick = () => {
+    S.done.add(item.id);
+    persist();
+    renderList();
+    doneBtn.textContent = '✓ 本章已讀完';
+  };
+  pills.appendChild(doneBtn);
+
+  $('coachTip').textContent = `📖 80/20 核心學科（第 ${idx + 1} / ${THEORY.length} 章）`;
+  $('coachSub').textContent = item.sub;
+}
+
 // ---------- Render Vector Lesson / Drill ----------
 function renderVectorItem(item) {
+  setStageShellMode(false);
   const svg = $('vectorStage');
   svg.style.display = 'block';
   $('refCanvas').hidden = true;
@@ -1012,6 +1113,7 @@ function applyVectorLayerStyles() {
 
 // ---------- Reference Image Analytical Studio (Real-Time Canvas Filters) ----------
 function loadReferenceItem(item) {
+  setStageShellMode(false);
   $('vectorStage').style.display = 'none';
   $('refCanvas').hidden = false;
   $('labCanvas').hidden = true;
@@ -1161,6 +1263,7 @@ function renderGrid() {
 
 // ---------- Mode 4: Interactive 3D Loomis Head & Perspective Lab ----------
 function loadLabItem(item) {
+  setStageShellMode(false);
   $('vectorStage').style.display = 'none';
   $('refCanvas').hidden = true;
   $('labCanvas').hidden = false;
@@ -1635,7 +1738,9 @@ function selectItem(id) {
   $('currentTag').textContent = item.tag;
   renderList();
 
-  if (S.mode === 'reference') {
+  if (S.mode === 'theory') {
+    loadTheoryChapter(item);
+  } else if (S.mode === 'reference') {
     loadReferenceItem(item);
   } else if (S.mode === 'lab') {
     loadLabItem(item);
@@ -1678,9 +1783,12 @@ function fmtTime(sec) {
 }
 
 function updateTimerUI() {
-  $('timerDisplay').textContent = fmtTime(S.timerSec);
+  const t = fmtTime(S.timerSec);
+  $('timerDisplay').textContent = t;
+  if ($('timerMiniDisplay')) $('timerMiniDisplay').textContent = t;
   $('todayMins').textContent = String(Math.floor(S.todaySecs / 60));
   $('timerToggle').textContent = S.timerRunning ? '⏸ 暫停' : '▶ 開始練習';
+  if ($('timerToggleMini')) $('timerToggleMini').textContent = S.timerRunning ? '⏸' : '▶';
 }
 
 function stopTimer() {
@@ -1950,6 +2058,12 @@ function wireEvents() {
   }, { passive: false });
 
   // Timer & Check-in
+  if ($('timerCollapseBtn')) {
+    $('timerCollapseBtn').onclick = () => $('timerCard').classList.toggle('collapsed');
+  }
+  if ($('timerToggleMini')) {
+    $('timerToggleMini').onclick = toggleTimer;
+  }
   document.querySelectorAll('#timerPresets button').forEach((b) => {
     b.onclick = () => {
       document.querySelectorAll('#timerPresets button').forEach((x) => x.classList.toggle('on', x === b));

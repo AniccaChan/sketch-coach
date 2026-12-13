@@ -18,6 +18,7 @@ def img_to_data_uri(path):
 def main():
     html = open(os.path.join(BASE, 'index.html'), encoding='utf-8').read()
     css  = open(os.path.join(BASE, 'styles.css'), encoding='utf-8').read()
+    thjs = open(os.path.join(BASE, 'theory.js'), encoding='utf-8').read()
     js   = open(os.path.join(BASE, 'app.js'), encoding='utf-8').read()
 
     imgs = [
@@ -39,6 +40,7 @@ def main():
 
     import re
     out_html = re.sub(r'<link rel="stylesheet" href="styles\.css[^"]*">', lambda _: f'<style>\n{css}\n</style>', html)
+    out_html = re.sub(r'<script src="theory\.js[^"]*"></script>', lambda _: f'<script>\n{thjs}\n</script>', out_html)
     out_html = re.sub(r'<script src="app\.js[^"]*"></script>', lambda _: f'<script>\n{js_inlined}\n</script>', out_html)
 
     out_path = os.path.join(BASE, 'SketchCoach-Offline.html')
