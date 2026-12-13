@@ -664,6 +664,107 @@ const LESSONS = [
     },
   },
   {
+    id: 'anime_fullbody_simple',
+    title: '入門全身：正面自然站姿（零門檻）',
+    tag: '入門全身 ★☆☆・左右對稱',
+    sub: '5 頭身正面 A 字站姿，沒有遮擋與轉身透視，最適合第一次畫全身',
+    steps: [
+      { name: '1. 對稱中軸＆火柴人', layers: { guide: true,  struct: false, ink: false, hatch: false }, tip: '先畫正中央鉛垂線＋5 頭身橫線，左右對稱點出肩、肘、手、膝、腳關節', sub: '雙手自然微張成「A 字」不重疊身體，是新手最容易抓準比例的姿勢！' },
+      { name: '2. 幾何方塊素體',     layers: { guide: true,  struct: true,  ink: false, hatch: false }, tip: '用最簡單的幾何圖形套上去：圓頭、梯形上身、倒梯形骨盆、直圓柱四肢', sub: '把身體當成「積木」來拼，先不管衣服與頭髮，確認左右粗細對稱即可。' },
+      { name: '3. 簡化服裝＆五官',   layers: { guide: false, struct: true,  ink: true,  hatch: false }, tip: '套上簡單短袖 T 恤、A 字短裙、中筒襪與平底鞋，用乾淨單線畫出輪廓', sub: '裙襬像小梯形自然外張，領口順著脖子畫弧線，線條越俐落越耐看！' },
+      { name: '4. 4 區極簡排線',     layers: { guide: false, struct: false, ink: true,  hatch: true }, tip: '只在「下巴陰影、袖口內側、裙襬暗面、鞋面」加 4 處 45° 單向排線', sub: '初學不需要全身塗滿，抓準這 4 個交界暗處，立體感馬上就出來！' },
+      { name: '完整四層對照',       layers: { guide: true,  struct: true,  ink: true,  hatch: true }, tip: '對照「火柴人 → 積木素體 → 簡化衣服 → 排線」四層位置關係', sub: '建議先用「1. 對稱中軸」在紙上輕輕起稿，再一格格往下推進。' },
+    ],
+    svg: {
+      guide: `
+        <!-- 5-head symmetric proportion rulers -->
+        ${[
+          [52,  '0 頭頂'],
+          [176, '1 下巴'],
+          [300, '2 腰線'],
+          [424, '3 襠底'],
+          [548, '4 膝蓋'],
+          [672, '5 腳底'],
+        ].map(([y, lbl]) => `
+          <line x1="78" y1="${y}" x2="522" y2="${y}" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.1"/>
+          <text x="528" y="${y + 4}" font-size="11" fill="#3a79c9" font-weight="600">${lbl}</text>
+        `).join('')}
+        <!-- Vertical symmetry axis -->
+        <line x1="300" y1="32" x2="300" y2="692" stroke="#4f94e8" stroke-dasharray="4 4" stroke-width="1.2"/>
+        <!-- Symmetric A-pose stick skeleton -->
+        <line class="flow-anim" x1="300" y1="114" x2="300" y2="394" stroke="#3a79c9" stroke-width="2.3"/>
+        <line x1="248" y1="212" x2="352" y2="212" stroke="#3a79c9" stroke-width="2.4"/>
+        <line x1="260" y1="394" x2="340" y2="394" stroke="#3a79c9" stroke-width="2.4"/>
+        <!-- Arms (symmetric A-pose) -->
+        <polyline points="248,212 222,308 206,396" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <polyline points="352,212 378,308 394,396" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <!-- Legs (straight relaxed stance) -->
+        <polyline points="268,394 274,548 276,650 264,670" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
+        <polyline points="332,394 326,548 324,650 336,670" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
+        <!-- Joint dots -->
+        ${[[248,212],[352,212],[222,308],[378,308],[206,396],[394,396],[268,394],[332,394],[274,548],[326,548],[276,650],[324,650]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#faf5ea" stroke="#3a79c9" stroke-width="2.2"/>`).join('')}
+      `,
+      struct: `
+        <!-- Head sphere & front crosshair -->
+        <ellipse cx="300" cy="114" rx="52" ry="60" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <line x1="248" y1="122" x2="352" y2="122" stroke="#9b72d6" stroke-width="1.3"/>
+        <line x1="300" y1="54" x2="300" y2="174" stroke="#9b72d6" stroke-width="1.3"/>
+        <!-- Neck cylinder -->
+        <rect x="286" y="174" width="28" height="34" rx="6" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <!-- Torso trapezoid (ribcage) & Pelvis trapezoid -->
+        <polygon points="254,210 346,210 332,304 268,304" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="268,312 332,312 348,402 252,402" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Cylindrical arms -->
+        <path d="M 238 216 L 210 308 L 196 394 M 258 222 L 234 312 L 218 398" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <path d="M 362 216 L 390 308 L 404 394 M 342 222 L 366 312 L 382 398" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <!-- Cylindrical thighs & calves -->
+        <path d="M 252 404 L 260 548 L 266 648 M 292 404 L 288 548 L 286 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <path d="M 308 404 L 312 548 L 314 648 M 348 404 L 340 548 L 334 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+      `,
+      ink: `
+        <!-- Simple Bob Hair & Cute Front Face -->
+        <path d="M 244 166 C 232 108, 254 48, 300 48 C 346 48, 368 108, 356 166 C 350 182, 342 186, 336 180 M 244 166 C 250 182, 258 186, 264 180" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Bangs -->
+        <path d="M 256 106 Q 272 78 286 108 Q 300 80 314 108 Q 328 78 344 106" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Face jawline & ears -->
+        <path d="M 256 118 C 256 154, 282 174, 300 176 C 318 174, 344 154, 344 118" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Cute Eyes, Nose & Smile -->
+        <path d="M 268 122 Q 278 114 288 122" fill="none" stroke="#1e1b22" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="278" cy="129" rx="6.5" ry="7.5" fill="#1e1b22"/>
+        <circle cx="275" cy="126" r="2.2" fill="#faf5ea"/>
+        <path d="M 312 122 Q 322 114 332 122" fill="none" stroke="#1e1b22" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="322" cy="129" rx="6.5" ry="7.5" fill="#1e1b22"/>
+        <circle cx="319" cy="126" r="2.2" fill="#faf5ea"/>
+        <path d="M 299 140 L 301 143 M 292 154 Q 300 160 308 154" fill="none" stroke="#1e1b22" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Neck & Simple Crew-Neck T-Shirt -->
+        <path d="M 288 174 L 286 206 M 312 174 L 314 206" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 282 204 Q 300 220 318 204" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 282 204 L 246 212 L 218 272 L 244 284 L 256 254 L 260 316 L 340 316 L 344 254 L 356 284 L 382 272 L 354 212 L 318 204" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Simple Arms & Mitten Hands -->
+        <path d="M 224 276 L 204 390 C 198 408, 206 420, 214 416 C 222 412, 224 398, 222 390 L 240 282" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M 376 276 L 396 390 C 402 408, 394 420, 386 416 C 378 412, 376 398, 378 390 L 360 282" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Simple A-line Skirt -->
+        <path d="M 260 316 L 228 432 Q 300 444 372 432 L 340 316" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M 276 332 L 264 434 M 300 334 L 300 438 M 324 332 L 336 434" fill="none" stroke="#1e1b22" stroke-width="1.3" opacity="0.7"/>
+        <!-- Straight Legs, Knee-High Socks & Simple Flat Shoes -->
+        <path d="M 254 435 C 256 488, 260 526, 264 552 L 268 648 C 254 656, 248 666, 256 672 L 288 672 C 292 666, 290 656, 286 648 L 288 552 C 290 524, 292 486, 292 438" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 308 438 C 308 486, 310 524, 312 552 L 314 648 C 310 656, 308 666, 312 672 L 344 672 C 352 666, 346 656, 332 648 L 336 552 C 340 526, 344 488, 346 435" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Sock Tops & Shoe Straps -->
+        <path d="M 264 562 Q 276 567 288 562 M 312 562 Q 324 567 336 562" fill="none" stroke="#1e1b22" stroke-width="1.8"/>
+        <path d="M 262 658 Q 276 663 288 656 M 312 656 Q 324 663 338 658" fill="none" stroke="#1e1b22" stroke-width="1.5"/>
+      `,
+      hatch: `
+        <!-- 4 Minimal Shadow Zones -->
+        ${hatchLines(288, 176, 312, 176, 6, 3, 16, '#6b4c39', 1.1)}
+        ${hatchLines(224, 268, 244, 276, 5, -3, 14, '#6b4c39', 1.0)}
+        ${hatchLines(356, 276, 376, 268, 5, 3, 14, '#6b4c39', 1.0)}
+        ${hatchLines(236, 412, 364, 412, 18, -4, 22, '#6b4c39', 1.0)}
+        ${hatchLines(256, 658, 286, 658, 6, 2, 12, '#6b4c39', 1.1)}
+        ${hatchLines(314, 658, 344, 658, 6, 2, 12, '#6b4c39', 1.1)}
+      `,
+    },
+  },
+  {
     id: 'anime_fullbody',
     hatchUnderlay: true,
     title: '少女全身四步驟（起型→骨架→素體→服裝）',
