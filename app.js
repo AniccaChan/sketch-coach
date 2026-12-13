@@ -663,11 +663,85 @@ const LESSONS = [
       `,
     },
   },
+  {
+    id: 'anime_fullbody',
+    hatchUnderlay: true,
+    title: '少女全身四步驟（起型→骨架→素體→服裝）',
+    tag: '全身教學・Erin 同款',
+    sub: '可透視對照 Erin 全身完稿，一步步學比例、骨架與衣服',
+    steps: [
+      { name: '1. 比例＆火柴人骨架', layers: { guide: true,  struct: false, ink: false, hatch: false }, tip: '先定 5.5 頭身比例線與火柴人骨架（頭、肩線、胸腔、骨盆、關節圓點）', sub: '注意肩線與骨盆線微呈反向傾斜，站姿才會自然生動不僵硬！' },
+      { name: '2. 幾何圓柱起型',     layers: { guide: true,  struct: true,  ink: false, hatch: false }, tip: '套上 Loomis 頭球、胸腔橢圓、骨盆梯形與圓柱狀四肢，建立全身體積', sub: '還沒穿衣服前先把大腿、小腿與手臂的粗細收斂畫順。' },
+      { name: '3. 服裝輪廓＆衣褶',   layers: { guide: false, struct: true,  ink: true,  hatch: false }, tip: '在素體外圍畫出寬鬆露肩針織衫、A 字百褶裙、長襪與瑪麗珍鞋', sub: '記住衣服要「包在身體外面」留出寬鬆空隙，袖口與腰際微微垂墜。' },
+      { name: '4. 對照 Erin 鋼筆完稿', layers: { guide: false, struct: false, ink: false, hatch: true }, tip: '開啟完整 Erin 鋼筆完稿對照細節，加上百褶裙排線與眼頰微粉點綴', sub: '也可以把右側「排線陰影層」透明度拉到 35% 並同時勾選骨架層，直接 X 光透視對照！' },
+      { name: '透視疊圖檢視',         layers: { guide: true,  struct: true,  ink: false, hatch: true }, tip: '骨架＋幾何素體直接疊在 Erin 完稿上，一眼看懂衣服與人體的對應關係！', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
+    ],
+    svg: {
+      guide: `
+        <!-- 5.5-head proportion rulers -->
+        ${[
+          [44,  '0 頭頂'],
+          [170, '1 下巴'],
+          [296, '2 胸下'],
+          [422, '3 襠底'],
+          [548, '4 膝蓋'],
+          [688, '5.5 腳底'],
+        ].map(([y, lbl]) => `
+          <line x1="72" y1="${y}" x2="528" y2="${y}" stroke="#4f94e8" stroke-dasharray="5 4" stroke-width="1.1"/>
+          <text x="534" y="${y + 4}" font-size="11" fill="#3a79c9" font-weight="600">${lbl}</text>
+        `).join('')}
+        <!-- Plumb gravity line & S-curve spine -->
+        <line x1="296" y1="30" x2="296" y2="705" stroke="#4f94e8" stroke-dasharray="3 5" stroke-width="1"/>
+        <path class="flow-anim" d="M 302 108 C 296 170, 286 235, 280 315 C 276 375, 284 425, 294 452" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <!-- Stick skeleton: shoulders, hips, arms, legs -->
+        <line x1="244" y1="214" x2="344" y2="220" stroke="#3a79c9" stroke-width="2.4"/>
+        <line x1="256" y1="392" x2="334" y2="396" stroke="#3a79c9" stroke-width="2.4"/>
+        <polyline points="244,214 218,334 226,396" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <polyline points="344,220 338,314 248,402" fill="none" stroke="#3a79c9" stroke-width="2.2"/>
+        <polyline points="262,394 276,536 284,650 268,682" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
+        <polyline points="322,396 318,540 322,662 304,694" fill="none" stroke="#3a79c9" stroke-width="2.3"/>
+        <!-- Joint dots -->
+        ${[[244,214],[344,220],[218,334],[226,396],[338,314],[248,402],[262,394],[322,396],[276,536],[318,540],[284,650],[322,662]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#faf5ea" stroke="#3a79c9" stroke-width="2.2"/>`).join('')}
+      `,
+      struct: `
+        <!-- Loomis head oval & crosshairs -->
+        <ellipse cx="302" cy="108" rx="54" ry="62" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <path d="M 296 48 Q 290 110 292 170 M 248 118 Q 296 126 354 116" fill="none" stroke="#9b72d6" stroke-width="1.3"/>
+        <!-- Ribcage oval & Pelvis trapezoid -->
+        <ellipse cx="288" cy="268" rx="46" ry="52" transform="rotate(-5 288 268)" fill="none" stroke="#9b72d6" stroke-width="2"/>
+        <polygon points="248,336 334,340 348,404 242,400" fill="none" stroke="#9b72d6" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Neck & Cylindrical limbs -->
+        <path d="M 282 170 L 278 208 M 310 170 L 314 210" fill="none" stroke="#9b72d6" stroke-width="1.7"/>
+        <path d="M 232 222 L 204 334 L 216 396 M 256 226 L 234 334 L 238 394" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <path d="M 332 228 L 322 308 L 242 392 M 356 228 L 354 322 L 258 410" fill="none" stroke="#9b72d6" stroke-width="1.6"/>
+        <path d="M 244 402 L 262 536 L 272 648 M 286 404 L 292 536 L 296 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+        <path d="M 294 404 L 302 540 L 310 660 M 344 404 L 336 540 L 336 660" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
+      `,
+      ink: `
+        <!-- Simplified Clothing & Hair Silhouette Over Mannequin -->
+        <path d="M 246 184 C 228 118, 258 42, 308 44 C 358 46, 378 106, 368 172 C 378 196, 368 214, 352 216 M 246 184 C 234 198, 242 214, 258 214" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linecap="round"/>
+        <!-- Off-shoulder Cardigan -->
+        <path d="M 244 206 C 230 238, 206 320, 202 356 C 202 372, 212 384, 218 392 L 246 390" fill="none" stroke="#1e1b22" stroke-width="2.2"/>
+        <path d="M 254 246 Q 302 216 364 218 C 368 258, 368 292, 358 318 C 344 358, 294 394, 254 414 L 236 392 C 266 362, 304 322, 314 294" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- A-line Pleated Skirt -->
+        <path d="M 246 346 L 214 448 Q 302 464 388 444 L 352 346" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        ${[242,266,292,318,342,364].map(x => `<line x1="${x}" y1="362" x2="${x + (x-300)*0.22}" y2="450" stroke="#1e1b22" stroke-width="1.3"/>`).join('')}
+        <!-- Legs, Knee-High Socks & Mary-Jane Shoes -->
+        <path d="M 248 450 C 254 495, 264 528, 268 552 L 274 646 C 256 664, 242 678, 252 686 C 264 694, 290 680, 300 664 L 296 552 C 294 522, 292 490, 292 454" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 294 454 C 296 492, 304 528, 308 556 L 312 658 C 292 676, 276 692, 290 698 C 306 704, 336 686, 344 666 L 336 552 C 336 520, 344 486, 346 448" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
+        <path d="M 266 556 Q 282 562 296 556 M 306 560 Q 322 566 338 558" fill="none" stroke="#1e1b22" stroke-width="1.7"/>
+      `,
+      hatch: `
+        <image href="assets/beginner_fullbody_erin.jpg" x="30" y="0" width="540" height="720" preserveAspectRatio="xMidYMid meet"/>
+      `,
+    },
+  },
 ];
 
 // ---------- Mode 3: Reference Tracing Studio ----------
 const REFERENCES = [
   { id: 'ref_chibi_erin',    title: '★☆☆ Q 版二頭身 Erin（新手首推）', tag: '入門 ★☆☆・全身臨摹', sub: '乾淨大留白＋可愛二頭身，10 分鐘完成第一張作品', src: 'assets/beginner_chibi_erin.jpg' },
+  { id: 'ref_fullbody_erin', title: '★★☆ 簡化版全身 Erin（無背景）',   tag: '進階 ★★☆・全身臨摹', sub: '乾淨露肩針織衫＋百褶裙，專練六頭身比例與衣褶', src: 'assets/beginner_fullbody_erin.jpg' },
   { id: 'ref_beg_eyes',      title: '★☆☆ 動漫眼睛 4 格練習表',         tag: '入門 ★☆☆・眉眼特寫', sub: '正面／3/4側／迷離半閉／笑彎眼，練筆壓與留白', src: 'assets/beginner_eyes.jpg' },
   { id: 'ref_beg_expr',      title: '★☆☆ Erin 4 格表情練習表',         tag: '入門 ★☆☆・喜怒哀樂', sub: '微笑／害羞／驚訝／閉眼笑，掌握眉眼嘴聯動', src: 'assets/beginner_expressions.jpg' },
   { id: 'ref_beg_hands',     title: '★★☆ 動漫手部 4 格基礎表',         tag: '進階 ★★☆・手部專攻', sub: '微張手掌／托臉／握茶杯／雙手交疊，克服畫手難關', src: 'assets/beginner_hands.jpg' },
@@ -800,7 +874,12 @@ function renderVectorItem(item) {
   $('refControls').hidden = true;
   $('labControls').hidden = true;
 
-  svg.innerHTML = `
+  svg.innerHTML = item.hatchUnderlay ? `
+    <g id="layer-hatch">${item.svg.hatch}</g>
+    <g id="layer-guide">${item.svg.guide}</g>
+    <g id="layer-struct">${item.svg.struct}</g>
+    <g id="layer-ink">${item.svg.ink}</g>
+  ` : `
     <g id="layer-guide">${item.svg.guide}</g>
     <g id="layer-struct">${item.svg.struct}</g>
     <g id="layer-ink">${item.svg.ink}</g>

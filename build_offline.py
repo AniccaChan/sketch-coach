@@ -24,6 +24,7 @@ def main():
         'assets/erin_alley_ink.jpg',
         'assets/erin_intimate_ink.jpg',
         'assets/beginner_chibi_erin.jpg',
+        'assets/beginner_fullbody_erin.jpg',
         'assets/beginner_eyes.jpg',
         'assets/beginner_expressions.jpg',
         'assets/beginner_hands.jpg',
@@ -32,7 +33,8 @@ def main():
     for rel in imgs:
         p = os.path.join(BASE, rel.replace('/', os.sep))
         if os.path.isfile(p):
-            js_inlined = js_inlined.replace(f"'{rel}'", repr(img_to_data_uri(p)))
+            uri = img_to_data_uri(p)
+            js_inlined = js_inlined.replace(f"'{rel}'", repr(uri)).replace(f'"{rel}"', f'"{uri}"')
 
     import re
     out_html = re.sub(r'<link rel="stylesheet" href="styles\.css[^"]*">', lambda _: f'<style>\n{css}\n</style>', html)
