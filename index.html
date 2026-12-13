@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="SketchCoach">
 <meta name="theme-color" content="#151418">
 <title>SketchCoach — 紙筆鋼筆畫＆動漫分層臨摹教練</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -26,6 +26,7 @@
       <button data-mode="drills" class="on">① 基本功</button>
       <button data-mode="lessons">② 動漫結構</button>
       <button data-mode="reference">③ 實圖臨摹</button>
+      <button data-mode="lab">④ 互動教具</button>
     </div>
 
     <div class="section-label">
@@ -87,6 +88,8 @@
         <svg id="vectorStage" viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg"></svg>
         <!-- Canvas Reference Studio (Real Image Analysis) -->
         <canvas id="refCanvas" hidden></canvas>
+        <!-- Interactive 3D Loomis & Perspective Lab Canvas -->
+        <canvas id="labCanvas" width="600" height="720" hidden></canvas>
         <!-- Universal Analytical Grid Overlay -->
         <svg id="gridOverlay" viewBox="0 0 600 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
@@ -183,6 +186,68 @@
       </div>
     </div>
 
+    <!-- Interactive Lab Controls (Mode 4) -->
+    <div id="labControls" hidden>
+      <!-- Loomis 3D Head Controls -->
+      <div id="loomisPanel" class="ctrl-group">
+        <h3>🧠 3D Loomis 頭部控制</h3>
+        <p class="ctrl-hint">直接在畫紙上拖曳旋轉角度，或點選常用繪畫視角。</p>
+        <div class="filter-grid" id="loomisPresets">
+          <button data-ang="0,0,0">正面</button>
+          <button data-ang="32,-6,0" class="on">3/4 側面</button>
+          <button data-ang="22,26,0">仰視</button>
+          <button data-ang="-26,-26,0">俯視</button>
+          <button data-ang="84,0,0">正側面</button>
+          <button data-ang="18,-8,14">歪頭可愛</button>
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>左右轉頭 (Yaw)</span><b id="lmYawV">32°</b></div>
+          <input type="range" id="lmYaw" min="-180" max="180" value="32">
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>抬頭／低頭 (Pitch)</span><b id="lmPitchV">-6°</b></div>
+          <input type="range" id="lmPitch" min="-60" max="60" value="-6">
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>歪頭傾斜 (Roll)</span><b id="lmRollV">0°</b></div>
+          <input type="range" id="lmRoll" min="-35" max="35" value="0">
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>光源方向</span><b id="lmLightV">-40°</b></div>
+          <input type="range" id="lmLight" min="-180" max="180" value="-40">
+        </div>
+        <label class="toggle-row"><input type="checkbox" id="lmAnime" checked><span>日系動漫比例（含精靈耳）</span></label>
+        <label class="toggle-row"><input type="checkbox" id="lmFeatures" checked><span>顯示眼眶／鼻／口輔助線</span></label>
+        <label class="toggle-row"><input type="checkbox" id="lmShade" checked><span>顯示即時明暗交界陰影</span></label>
+        <label class="toggle-row"><input type="checkbox" id="lmBack" checked><span>顯示背面透視虛線</span></label>
+      </div>
+
+      <!-- Perspective Lab Controls -->
+      <div id="perspPanel" class="ctrl-group" hidden>
+        <h3>📐 互動透視控制</h3>
+        <p class="ctrl-hint">直接拖曳畫紙上的「紅點消失點」、「藍線視平線」或「紫色方塊」！</p>
+        <div class="filter-grid" id="perspType">
+          <button data-pt="1p">一點透視</button>
+          <button data-pt="2p" class="on">二點透視</button>
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>視平線高度</span><b id="psHorV">42%</b></div>
+          <input type="range" id="psHor" min="15" max="85" value="42">
+        </div>
+        <div class="sl-item">
+          <div class="layer-head"><span>方塊大小</span><b id="psSizeV">100%</b></div>
+          <input type="range" id="psSize" min="50" max="160" value="100">
+        </div>
+        <label class="toggle-row"><input type="checkbox" id="psRays" checked><span>顯示消失點輔助放射線</span></label>
+        <label class="toggle-row"><input type="checkbox" id="psXray" checked><span>顯示方塊內部透視線 (X光)</span></label>
+        <label class="toggle-row"><input type="checkbox" id="psHatch" checked><span>顯示背光面鋼筆排線</span></label>
+        <div class="quick-row" style="grid-template-columns:1fr 1fr">
+          <button id="psAddBox">＋ 新增方塊</button>
+          <button id="psReset">↺ 重置透視</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Universal Grid & Proportion Overlay Controls -->
     <div class="ctrl-group">
       <h3>📐 構圖輔助網格</h3>
@@ -217,6 +282,6 @@
   </nav>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

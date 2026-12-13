@@ -675,6 +675,12 @@ const REFERENCES = [
   { id: 'ref_erin_alley',    title: '★★★ Erin 深夜巷弄・鋼筆畫',       tag: '挑戰 ★★★・完整場景', sub: '綜合運用捲髮、針織紋理與巷弄透視建築排線', src: 'assets/erin_alley_ink.jpg' },
 ];
 
+// ---------- Mode 4: Interactive 3D & Perspective Labs ----------
+const LABS = [
+  { id: 'lab_loomis', title: '🧠 可旋轉 3D Loomis 頭像', tag: '互動教具・任意角度', sub: '拖曳旋轉 360° 頭像、側切面、精靈耳與即時光影' },
+  { id: 'lab_persp',  title: '📐 互動透視實驗室（1點／2點）', tag: '互動教具・拖曳方塊', sub: '自由拖曳消失點、視平線與立體方塊，即時觀察透視變化' },
+];
+
 // ---------- App State ----------
 const STORAGE_KEY = 'sketch_coach_v1';
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } })();
@@ -698,6 +704,23 @@ const S = {
   refAlpha: 100,
   refImg: null,
   refOrigData: null,    // cached ImageData for fast filter switching & luma probe
+  // Interactive Lab state
+  loomis: { yaw: 32, pitch: -6, roll: 0, light: -40, anime: true, features: true, shade: true, back: true },
+  persp: {
+    type: '2p',
+    horizonY: 302, // 42% of 720
+    vp1x: 64,
+    vp2x: 536,
+    vp1px: 300,
+    size: 1.0,
+    rays: true,
+    xray: true,
+    hatch: true,
+    boxes: [
+      { cx: 305, cy: 485, h: 130, tL: 0.34, tR: 0.34 },
+      { cx: 292, cy: 175, h: 105, tL: 0.30, tR: 0.30 },
+    ],
+  },
   // Progress & Timer
   done: new Set(saved.done || []),
   todaySecs: (saved.date === new Date().toDateString() ? (saved.todaySecs || 0) : 0),
@@ -737,7 +760,7 @@ function playGentleChime() {
 
 // ---------- Render Curriculum List ----------
 function getListForMode(mode = S.mode) {
-  return mode === 'drills' ? DRILLS : mode === 'lessons' ? LESSONS : REFERENCES;
+  return mode === 'drills' ? DRILLS : mode === 'lessons' ? LESSONS : mode === 'reference' ? REFERENCES : LABS;
 }
 
 function renderList() {
@@ -746,7 +769,7 @@ function renderList() {
   box.innerHTML = '';
   const doneCnt = list.filter((it) => S.done.has(it.id)).length;
   $('progressBadge').textContent = `${doneCnt} / ${list.length}`;
-  $('listTitle').textContent = S.mode === 'drills' ? '線條與排線熱身' : S.mode === 'lessons' ? '動漫五官＆頭像拆解' : '鋼筆實圖臨摹參考';
+  $('listTitle').textContent = S.mode === 'drills' ? '線條與排線熱身' : S.mode === 'lessons' ? '動漫五官＆頭像拆解' : S.mode === 'reference' ? '鋼筆實圖臨摹參考' : '互動 3D 與透視教具';
   $('uploadBox').hidden = S.mode !== 'reference';
 
   list.forEach((it, idx) => {
@@ -769,11 +792,13 @@ function renderList() {
 // ---------- Render Vector Lesson / Drill ----------
 function renderVectorItem(item) {
   const svg = $('vectorStage');
-  svg.hidden = false;
+  svg.style.display = 'block';
   $('refCanvas').hidden = true;
+  $('labCanvas').hidden = true;
   $('probeBadge').hidden = true;
   $('vectorControls').hidden = false;
   $('refControls').hidden = true;
+  $('labControls').hidden = true;
 
   svg.innerHTML = `
     <g id="layer-guide">${item.svg.guide}</g>
@@ -829,10 +854,12 @@ function applyVectorLayerStyles() {
 
 // ---------- Reference Image Analytical Studio (Real-Time Canvas Filters) ----------
 function loadReferenceItem(item) {
-  $('vectorStage').hidden = true;
+  $('vectorStage').style.display = 'none';
   $('refCanvas').hidden = false;
+  $('labCanvas').hidden = true;
   $('vectorControls').hidden = true;
   $('refControls').hidden = false;
+  $('labControls').hidden = true;
 
   // Step coaching pills for physical-paper reference study
   const refSteps = [
@@ -974,6 +1001,473 @@ function renderGrid() {
   svg.innerHTML = lines;
 }
 
+// ---------- Mode 4: Interactive 3D Loomis Head & Perspective Lab ----------
+function loadLabItem(item) {
+  $('vectorStage').style.display = 'none';
+  $('refCanvas').hidden = true;
+  $('labCanvas').hidden = false;
+  $('probeBadge').hidden = true;
+  $('vectorControls').hidden = true;
+  $('refControls').hidden = true;
+  $('labControls').hidden = false;
+
+  const isLoomis = item.id === 'lab_loomis';
+  $('loomisPanel').hidden = !isLoomis;
+  $('perspPanel').hidden = isLoomis;
+
+  const pills = $('stepPills');
+  pills.innerHTML = '';
+  if (isLoomis) {
+    [
+      ['正面', [0, 0, 0]],
+      ['3/4 側面', [32, -6, 0]],
+      ['仰視', [22, 26, 0]],
+      ['俯視', [-26, -26, 0]],
+      ['正側面', [84, 0, 0]],
+      ['歪頭可愛', [18, -8, 14]],
+    ].forEach(([lbl, ang]) => {
+      const b = document.createElement('button');
+      b.textContent = lbl;
+      b.onclick = () => setLoomisAngles(ang[0], ang[1], ang[2]);
+      pills.appendChild(b);
+    });
+    $('coachTip').textContent = '直接在畫紙上拖曳旋轉 3D 頭像，觀察「側切面橢圓、十字中軸與下巴」隨角度的透視變化';
+    $('coachSub').textContent = '小技巧：先轉到你想畫的角度，照著藍線球體＋紫線下顎在紙上起稿，就再也不怕畫歪！';
+  } else {
+    [
+      ['一點透視', () => setPerspType('1p')],
+      ['二點透視', () => setPerspType('2p')],
+      ['＋ 新增方塊', () => addPerspBox()],
+      ['↺ 重置透視', () => resetPersp()],
+    ].forEach(([lbl, fn]) => {
+      const b = document.createElement('button');
+      b.textContent = lbl;
+      b.onclick = fn;
+      pills.appendChild(b);
+    });
+    $('coachTip').textContent = '拖曳紅點（消失點）、藍線（視平線）或方塊本身，觀察「視平線以上看底面、以下看頂面」';
+    $('coachSub').textContent = '把方塊拖過視平線看看！所有平行邊永遠會收斂回同一個消失點。';
+  }
+  renderLabCanvas();
+}
+
+function setLoomisAngles(yaw, pitch, roll) {
+  S.loomis.yaw = yaw; S.loomis.pitch = pitch; S.loomis.roll = roll;
+  $('lmYaw').value = yaw;     $('lmYawV').textContent = `${Math.round(yaw)}°`;
+  $('lmPitch').value = pitch; $('lmPitchV').textContent = `${Math.round(pitch)}°`;
+  $('lmRoll').value = roll;   $('lmRollV').textContent = `${Math.round(roll)}°`;
+  renderLabCanvas();
+}
+
+function setPerspType(pt) {
+  S.persp.type = pt;
+  document.querySelectorAll('#perspType button').forEach((b) => b.classList.toggle('on', b.dataset.pt === pt));
+  renderLabCanvas();
+}
+
+function addPerspBox() {
+  if (S.persp.boxes.length >= 4) S.persp.boxes.shift();
+  const isAbove = S.persp.boxes.length % 2 === 1;
+  S.persp.boxes.push({
+    cx: 170 + Math.random() * 260,
+    cy: isAbove ? Math.max(100, S.persp.horizonY - 120) : Math.min(600, S.persp.horizonY + 150),
+    h: 95 + Math.random() * 45,
+    tL: 0.28 + Math.random() * 0.1,
+    tR: 0.28 + Math.random() * 0.1,
+  });
+  renderLabCanvas();
+}
+
+function resetPersp() {
+  S.persp.horizonY = 302;
+  S.persp.vp1x = 64; S.persp.vp2x = 536; S.persp.vp1px = 300;
+  S.persp.size = 1.0;
+  $('psHor').value = 42; $('psHorV').textContent = '42%';
+  $('psSize').value = 100; $('psSizeV').textContent = '100%';
+  S.persp.boxes = [
+    { cx: 305, cy: 485, h: 130, tL: 0.34, tR: 0.34 },
+    { cx: 292, cy: 175, h: 105, tL: 0.30, tR: 0.30 },
+  ];
+  renderLabCanvas();
+}
+
+function renderLabCanvas() {
+  const cv = $('labCanvas');
+  if (!cv || cv.hidden) return;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (S.itemId === 'lab_loomis') renderLoomis3D(ctx, cv.width, cv.height);
+  else renderPerspective2D(ctx, cv.width, cv.height);
+}
+
+// --- 3D Rotatable Loomis Head Renderer ---
+function renderLoomis3D(ctx, W, H) {
+  const L = S.loomis;
+  const cx = W * 0.5, cy = H * 0.45;
+  const R = 148;
+  const fov = 760;
+
+  const rad = (d) => (d * Math.PI) / 180;
+  const cyaw = Math.cos(rad(L.yaw)), syaw = Math.sin(rad(L.yaw));
+  const cpit = Math.cos(rad(L.pitch)), spit = Math.sin(rad(L.pitch));
+  const crol = Math.cos(rad(L.roll)), srol = Math.sin(rad(L.roll));
+
+  // Rotate 3D point (x=right, y=down, z=front) -> camera space
+  const rot = (x, y, z) => {
+    // 1. Yaw around Y
+    let x1 = x * cyaw + z * syaw;
+    let z1 = -x * syaw + z * cyaw;
+    let y1 = y;
+    // 2. Pitch around X (positive pitch = look up -> tilt head back)
+    let y2 = y1 * cpit + z1 * spit;
+    let z2 = -y1 * spit + z1 * cpit;
+    let x2 = x1;
+    // 3. Roll around Z
+    let x3 = x2 * crol - y2 * srol;
+    let y3 = x2 * srol + y2 * crol;
+    return { x: x3, y: y3, z: z2 };
+  };
+
+  const proj = (p) => {
+    const k = fov / (fov - p.z);
+    return { sx: cx + p.x * k, sy: cy + p.y * k, z: p.z, k };
+  };
+
+  const draw3DPath = (pts3, color, width = 1.8, dashBack = true) => {
+    const pts = pts3.map((p) => proj(rot(p[0], p[1], p[2])));
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const isBack = (a.z + b.z) * 0.5 < -12;
+      if (isBack && !L.back) continue;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = isBack ? Math.max(0.9, width * 0.65) : width;
+      ctx.globalAlpha = isBack ? 0.28 : 0.95;
+      if (isBack && dashBack) ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  // 1. Subtle 3D Neck Cylinder behind head
+  const neckTop = [], neckBot = [];
+  for (let i = 0; i <= 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const nr = L.anime ? R * 0.30 : R * 0.36;
+    neckTop.push([Math.cos(a) * nr, R * 0.95, Math.sin(a) * nr - R * 0.12]);
+    neckBot.push([Math.cos(a) * nr * 1.12, R * 1.78, Math.sin(a) * nr * 1.12 - R * 0.16]);
+  }
+  draw3DPath(neckTop, '#7d6c62', 1.2);
+  draw3DPath(neckBot, '#7d6c62', 1.4);
+  for (const ang of [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5]) {
+    const nr = L.anime ? R * 0.30 : R * 0.36;
+    draw3DPath([
+      [Math.cos(ang) * nr, R * 0.95, Math.sin(ang) * nr - R * 0.12],
+      [Math.cos(ang) * nr * 1.12, R * 1.78, Math.sin(ang) * nr * 1.12 - R * 0.16],
+    ], '#5e4f47', 1.6);
+  }
+
+  // 2. Main Cranium Sphere Silhouette & Live Directional Shading
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  if (L.shade) {
+    const la = rad(L.light);
+    const lx = cx + Math.sin(la) * R * 0.52;
+    const ly = cy - Math.cos(la) * R * 0.42;
+    const grad = ctx.createRadialGradient(lx, ly, R * 0.08, cx, cy, R * 1.05);
+    grad.addColorStop(0, 'rgba(255, 252, 244, 0.92)');
+    grad.addColorStop(0.58, 'rgba(232, 220, 202, 0.65)');
+    grad.addColorStop(0.86, 'rgba(138, 114, 102, 0.46)');
+    grad.addColorStop(1, 'rgba(92, 74, 68, 0.58)');
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+  ctx.strokeStyle = '#3a79c9';
+  ctx.lineWidth = 2.0;
+  ctx.stroke();
+  ctx.restore();
+
+  // 3. Loomis Great Circles: Brow Equator (y=0) & Center Meridian (x=0)
+  const ringBrow = [], ringHair = [], ringNose = [], ringMeridian = [];
+  for (let i = 0; i <= 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    ringBrow.push([Math.cos(a) * R, 0, Math.sin(a) * R]);
+    const rSub = Math.sqrt(1 - 0.56 * 0.56) * R;
+    ringHair.push([Math.cos(a) * rSub, -0.56 * R, Math.sin(a) * rSub]);
+    ringNose.push([Math.cos(a) * rSub, 0.56 * R, Math.sin(a) * rSub]);
+    ringMeridian.push([0, Math.sin(a) * R, Math.cos(a) * R]);
+  }
+  draw3DPath(ringBrow, '#3a79c9', 2.0);
+  draw3DPath(ringHair, '#4f94e8', 1.15);
+  draw3DPath(ringNose, '#4f94e8', 1.15);
+  draw3DPath(ringMeridian, '#3a79c9', 2.0);
+
+  // 4. Flattened Loomis Side-Plane Cut Circles (x = ±0.80R, r = 0.60R) + Side Crosshairs!
+  for (const side of [-1, 1]) {
+    const sx = side * 0.80 * R;
+    const sr = 0.60 * R;
+    const cut = [];
+    for (let i = 0; i <= 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      cut.push([sx, Math.sin(a) * sr, Math.cos(a) * sr]);
+    }
+    draw3DPath(cut, '#8b5cd6', 1.8);
+    // Horizontal & vertical cross inside side plane
+    draw3DPath([[sx, 0, -sr], [sx, 0, sr]], '#8b5cd6', 1.3);
+    draw3DPath([[sx, -sr, 0], [sx, sr, 0]], '#8b5cd6', 1.3);
+  }
+
+  // 5. 3D Jaw Wedge & Chin Contour (Anime vs Realistic proportions!)
+  const chinY = L.anime ? R * 1.24 : R * 1.42;
+  const chinZ = L.anime ? R * 0.78 : R * 0.84;
+  const jawY  = L.anime ? R * 0.82 : R * 0.94;
+  const jawX  = L.anime ? R * 0.56 : R * 0.62;
+  const jawZ  = L.anime ? R * 0.16 : R * 0.10;
+
+  // Front face centerline from brow -> nose -> chin
+  draw3DPath([[0, 0, R], [0, R * 0.56, R * 0.92], [0, chinY, chinZ]], '#d95b84', 2.2, false);
+  // Left & Right jawline + cheek edge
+  for (const s of [-1, 1]) {
+    draw3DPath([
+      [s * 0.80 * R, 0, 0],
+      [s * jawX, jawY, jawZ],
+      [0, chinY, chinZ],
+    ], '#201d24', 2.4, true);
+    // Cheekbone structural ridge from temple corner to chin
+    draw3DPath([
+      [s * 0.80 * R, 0, 0.52 * R],
+      [s * 0.64 * R, R * 0.62, R * 0.62],
+      [0, chinY, chinZ],
+    ], '#9b72d6', 1.35, true);
+  }
+
+  // 6. Optional 3D Anime Eyes, Nose Pyramid, Mouth & Pointed Elf Ears
+  if (L.features) {
+    const eyeY = L.anime ? R * 0.30 : R * 0.16;
+    const eyeR = L.anime ? R * 0.18 : R * 0.12;
+    // Eye horizontal guide arc
+    const eyeLine = [];
+    for (let i = -8; i <= 8; i++) {
+      const a = (i / 8) * 0.82;
+      eyeLine.push([Math.sin(a) * R * 0.94, eyeY, Math.cos(a) * R * 0.94]);
+    }
+    draw3DPath(eyeLine, '#d95b84', 1.2);
+
+    // Left & Right foreshortened 3D eye ovals
+    for (const s of [-1, 1]) {
+      const eyePts = [];
+      for (let i = 0; i <= 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        const ex = s * R * 0.36 + Math.cos(a) * eyeR * 0.95;
+        const ey = eyeY + Math.sin(a) * eyeR * (L.anime ? 0.95 : 0.52);
+        const ez = Math.sqrt(Math.max(0.1, R * R * 0.96 - ex * ex - ey * ey * 0.45));
+        eyePts.push([ex, ey, ez]);
+      }
+      draw3DPath(eyePts, '#201d24', 2.2, false);
+    }
+
+    // 3D Nose wedge & Mouth
+    draw3DPath([
+      [0, eyeY - R * 0.06, R * 0.94],
+      [0, R * 0.60, R * (L.anime ? 1.06 : 1.12)],
+      [0, R * 0.68, R * 0.92],
+    ], '#201d24', 2.0, false);
+    const mouthY = L.anime ? R * 0.92 : R * 0.98;
+    draw3DPath([
+      [-R * 0.18, mouthY, R * 0.84],
+      [0, mouthY + R * 0.04, R * 0.88],
+      [R * 0.18, mouthY, R * 0.84],
+    ], '#d95b84', 2.0, false);
+
+    // Pointed Elf Ears (anime) or Curved Ears (realistic)
+    for (const s of [-1, 1]) {
+      const earBaseX = s * 0.81 * R;
+      if (L.anime) {
+        draw3DPath([
+          [earBaseX, R * 0.15, -R * 0.08],
+          [s * 1.26 * R, -R * 0.04, -R * 0.24],
+          [earBaseX, R * 0.54, -R * 0.06],
+        ], '#201d24', 2.1, true);
+      } else {
+        draw3DPath([
+          [earBaseX, R * 0.05, -R * 0.06],
+          [s * 0.96 * R, R * 0.25, -R * 0.16],
+          [earBaseX, R * 0.56, -R * 0.06],
+        ], '#201d24', 2.0, true);
+      }
+    }
+  }
+
+  // On-canvas subtle angle HUD
+  ctx.fillStyle = '#6c6258';
+  ctx.font = '600 12px "Microsoft JhengHei", sans-serif';
+  ctx.fillText(`Yaw ${Math.round(L.yaw)}° · Pitch ${Math.round(L.pitch)}° · Roll ${Math.round(L.roll)}°  (拖曳任意旋轉)`, 16, H - 18);
+}
+
+// --- Interactive 1-Point & 2-Point Perspective Lab Renderer ---
+function lineIntersect(x1, y1, x2, y2, x3, y3, x4, y4) {
+  const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+  if (Math.abs(denom) < 1e-4) return { x: (x2 + x4) * 0.5, y: (y2 + y4) * 0.5 };
+  const px = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / denom;
+  const py = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / denom;
+  return { x: px, y: py };
+}
+
+function drawClippedHatch(ctx, poly, spacing = 9, angle = 0.78, color = 'rgba(72,52,40,0.42)') {
+  ctx.save();
+  ctx.beginPath();
+  poly.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.closePath();
+  ctx.clip();
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const p of poly) {
+    if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.1;
+  const diag = Math.hypot(maxX - minX, maxY - minY) + 40;
+  const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5;
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  for (let x = -diag; x <= diag; x += spacing) {
+    ctx.beginPath(); ctx.moveTo(x, -diag); ctx.lineTo(x, diag); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function renderPerspective2D(ctx, W, H) {
+  const P = S.persp;
+  const hy = P.horizonY;
+
+  // 1. Horizon Line
+  ctx.save();
+  ctx.strokeStyle = '#3a79c9';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+  ctx.fillStyle = '#3a79c9';
+  ctx.font = '600 12px "Microsoft JhengHei", sans-serif';
+  ctx.fillText('視平線（可上下拖曳）', 14, hy - 8);
+  ctx.restore();
+
+  const drawRay = (x1, y1, x2, y2) => {
+    if (!P.rays) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(79, 148, 232, 0.34)';
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.0;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+  };
+
+  const drawPoly = (pts, fill, stroke = '#1e1b22', lw = 2.1) => {
+    ctx.beginPath();
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); }
+  };
+
+  if (P.type === '1p') {
+    const vp = { x: P.vp1px, y: hy };
+    // Subtle 1-point room converging rays
+    if (P.rays) {
+      for (const [rx, ry] of [[0,0],[W,0],[0,H],[W,H],[W*0.5,0],[W*0.5,H],[0,H*0.7],[W,H*0.7]]) {
+        drawRay(rx, ry, vp.x, vp.y);
+      }
+    }
+    for (const b of P.boxes) {
+      const bw = 115 * P.size, bh = b.h * P.size;
+      const fl = b.cx - bw * 0.5, fr = b.cx + bw * 0.5;
+      const ft = b.cy - bh * 0.5, fb = b.cy + bh * 0.5;
+      const depth = 0.34;
+      const lerpP = (x, y) => ({ x: x + (vp.x - x) * depth, y: y + (vp.y - y) * depth });
+      const fTL = { x: fl, y: ft }, fTR = { x: fr, y: ft }, fBR = { x: fr, y: fb }, fBL = { x: fl, y: fb };
+      const bTL = lerpP(fl, ft), bTR = lerpP(fr, ft), bBR = lerpP(fr, fb), bBL = lerpP(fl, fb);
+
+      [fTL, fTR, fBR, fBL].forEach((p) => drawRay(p.x, p.y, vp.x, vp.y));
+      // Visible side faces
+      if (vp.y < ft) drawPoly([fTL, fTR, bTR, bTL], 'rgba(255,252,245,0.85)');
+      if (vp.y > fb) {
+        drawPoly([fBL, fBR, bBR, bBL], 'rgba(210,196,184,0.65)');
+        if (P.hatch) drawClippedHatch(ctx, [fBL, fBR, bBR, bBL], 8, 0.25);
+      }
+      if (vp.x < fl) drawPoly([fTL, fBL, bBL, bTL], 'rgba(232,222,208,0.75)');
+      if (vp.x > fr) {
+        drawPoly([fTR, fBR, bBR, bTR], 'rgba(220,206,192,0.72)');
+        if (P.hatch) drawClippedHatch(ctx, [fTR, fBR, bBR, bTR], 8, 0.9);
+      }
+      if (P.xray) {
+        ctx.save(); ctx.strokeStyle = 'rgba(155,114,214,0.5)'; ctx.setLineDash([4,4]); ctx.lineWidth = 1.2;
+        drawPoly([bTL, bTR, bBR, bBL], null, 'rgba(155,114,214,0.5)', 1.2);
+        ctx.restore();
+      }
+      drawPoly([fTL, fTR, fBR, fBL], 'rgba(250,245,234,0.88)');
+      // Center drag dot
+      ctx.fillStyle = '#9b72d6'; ctx.beginPath(); ctx.arc(b.cx, b.cy, 5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Draw VP handle
+    ctx.fillStyle = '#e0527a'; ctx.beginPath(); ctx.arc(vp.x, vp.y, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#c43b63'; ctx.font = '700 12px sans-serif'; ctx.fillText('VP', vp.x - 9, vp.y - 14);
+  } else {
+    const vp1 = { x: P.vp1x, y: hy }, vp2 = { x: P.vp2x, y: hy };
+    for (const b of P.boxes) {
+      const hh = (b.h * P.size) * 0.5;
+      const fT = { x: b.cx, y: b.cy - hh };
+      const fB = { x: b.cx, y: b.cy + hh };
+      const tL = Math.min(0.65, b.tL * P.size), tR = Math.min(0.65, b.tR * P.size);
+      const lT = { x: fT.x + (vp1.x - fT.x) * tL, y: fT.y + (vp1.y - fT.y) * tL };
+      const lB = { x: fB.x + (vp1.x - fB.x) * tL, y: fB.y + (vp1.y - fB.y) * tL };
+      const rT = { x: fT.x + (vp2.x - fT.x) * tR, y: fT.y + (vp2.y - fT.y) * tR };
+      const rB = { x: fB.x + (vp2.x - fB.x) * tR, y: fB.y + (vp2.y - fB.y) * tR };
+      const bkT = lineIntersect(lT.x, lT.y, vp2.x, vp2.y, rT.x, rT.y, vp1.x, vp1.y);
+      const bkB = lineIntersect(lB.x, lB.y, vp2.x, vp2.y, rB.x, rB.y, vp1.x, vp1.y);
+
+      // Rays to VP1 & VP2
+      drawRay(fT.x, fT.y, vp1.x, vp1.y); drawRay(fB.x, fB.y, vp1.x, vp1.y);
+      drawRay(fT.x, fT.y, vp2.x, vp2.y); drawRay(fB.x, fB.y, vp2.x, vp2.y);
+      if (fT.y > hy) { drawRay(lT.x, lT.y, vp2.x, vp2.y); drawRay(rT.x, rT.y, vp1.x, vp1.y); }
+      if (fB.y < hy) { drawRay(lB.x, lB.y, vp2.x, vp2.y); drawRay(rB.x, rB.y, vp1.x, vp1.y); }
+
+      // X-ray internal back edges
+      if (P.xray) {
+        ctx.save(); ctx.strokeStyle = 'rgba(155,114,214,0.52)'; ctx.setLineDash([4,4]); ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(bkT.x, bkT.y); ctx.lineTo(bkB.x, bkB.y);
+        ctx.moveTo(lT.x, lT.y); ctx.lineTo(bkT.x, bkT.y); ctx.lineTo(rT.x, rT.y);
+        ctx.moveTo(lB.x, lB.y); ctx.lineTo(bkB.x, bkB.y); ctx.lineTo(rB.x, rB.y);
+        ctx.stroke(); ctx.restore();
+      }
+
+      // Top face (visible if box top is below horizon) or Bottom face (if box bottom is above horizon)
+      if (fT.y > hy) drawPoly([fT, lT, bkT, rT], 'rgba(255,253,247,0.92)');
+      if (fB.y < hy) {
+        drawPoly([fB, lB, bkB, rB], 'rgba(205,190,178,0.78)');
+        if (P.hatch) drawClippedHatch(ctx, [fB, lB, bkB, rB], 7, 0.2);
+      }
+      // Left (lit) & Right (shadow) faces
+      drawPoly([fT, lT, lB, fB], 'rgba(248,242,230,0.90)');
+      drawPoly([fT, rT, rB, fB], 'rgba(224,210,196,0.85)');
+      if (P.hatch) drawClippedHatch(ctx, [fT, rT, rB, fB], 8, 1.57);
+
+      // Center drag handle
+      ctx.fillStyle = '#9b72d6'; ctx.beginPath(); ctx.arc(b.cx, b.cy, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+    // Draw VP1 & VP2 handles
+    for (const [lbl, vp] of [['VP1', vp1], ['VP2', vp2]]) {
+      ctx.fillStyle = '#e0527a'; ctx.beginPath(); ctx.arc(vp.x, vp.y, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#c43b63'; ctx.font = '700 12px sans-serif'; ctx.fillText(lbl, vp.x - 11, vp.y - 14);
+    }
+  }
+}
+
 // ---------- Select Item / Switch Mode ----------
 function selectItem(id) {
   const list = getListForMode();
@@ -985,6 +1479,8 @@ function selectItem(id) {
 
   if (S.mode === 'reference') {
     loadReferenceItem(item);
+  } else if (S.mode === 'lab') {
+    loadLabItem(item);
   } else {
     S.stepIdx = 4;
     for (const k of ['guide', 'struct', 'ink', 'hatch']) {
@@ -1116,7 +1612,115 @@ function wireEvents() {
 
   const vp = $('viewport');
   let dragging = false, lx = 0, ly = 0;
-  vp.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointerdown', (e) => {
+    if (e.target === $('labCanvas')) return; // labCanvas handles its own 3D/perspective drag!
+    dragging = true; lx = e.clientX; ly = e.clientY; vp.setPointerCapture(e.pointerId);
+  });
+
+  // --- Interactive Lab Canvas Dragging (Loomis 3D Rotate & Perspective Handles) ---
+  const labCv = $('labCanvas');
+  let labDrag = null;
+  const toLabXY = (e) => {
+    const r = labCv.getBoundingClientRect();
+    let nx = (e.clientX - r.left) / r.width;
+    const ny = (e.clientY - r.top) / r.height;
+    if (S.flip) nx = 1 - nx;
+    return { x: nx * labCv.width, y: ny * labCv.height };
+  };
+  labCv.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    labCv.setPointerCapture(e.pointerId);
+    const pt = toLabXY(e);
+    if (S.itemId === 'lab_loomis') {
+      labDrag = { kind: 'loomis', sx: e.clientX, sy: e.clientY, yaw0: S.loomis.yaw, pitch0: S.loomis.pitch };
+    } else {
+      const P = S.persp;
+      if (P.type === '1p' && Math.hypot(pt.x - P.vp1px, pt.y - P.horizonY) < 26) {
+        labDrag = { kind: 'vp1p' };
+      } else if (P.type === '2p' && Math.hypot(pt.x - P.vp1x, pt.y - P.horizonY) < 26) {
+        labDrag = { kind: 'vp1' };
+      } else if (P.type === '2p' && Math.hypot(pt.x - P.vp2x, pt.y - P.horizonY) < 26) {
+        labDrag = { kind: 'vp2' };
+      } else {
+        // Check if grabbing any cube
+        let hitBox = null;
+        for (let i = P.boxes.length - 1; i >= 0; i--) {
+          const b = P.boxes[i];
+          if (Math.abs(pt.x - b.cx) < 75 * P.size && Math.abs(pt.y - b.cy) < (b.h * P.size) * 0.6) {
+            hitBox = b; break;
+          }
+        }
+        if (hitBox) {
+          labDrag = { kind: 'box', box: hitBox, ox: pt.x - hitBox.cx, oy: pt.y - hitBox.cy };
+        } else if (Math.abs(pt.y - P.horizonY) < 24) {
+          labDrag = { kind: 'horizon' };
+        } else {
+          // Dragging empty area also adjusts horizon smoothly!
+          labDrag = { kind: 'horizon' };
+        }
+      }
+    }
+  });
+  labCv.addEventListener('pointermove', (e) => {
+    if (!labDrag) return;
+    if (labDrag.kind === 'loomis') {
+      const dx = (e.clientX - labDrag.sx) * (S.flip ? -0.55 : 0.55);
+      const dy = (e.clientY - labDrag.sy) * -0.45;
+      let yaw = ((labDrag.yaw0 + dx + 180) % 360 + 360) % 360 - 180;
+      let pitch = Math.max(-60, Math.min(60, labDrag.pitch0 + dy));
+      setLoomisAngles(yaw, pitch, S.loomis.roll);
+    } else {
+      const pt = toLabXY(e);
+      const P = S.persp;
+      if (labDrag.kind === 'vp1p') {
+        P.vp1px = Math.max(40, Math.min(560, pt.x));
+        P.horizonY = Math.max(100, Math.min(620, pt.y));
+      } else if (labDrag.kind === 'vp1') {
+        P.vp1x = Math.max(20, Math.min(P.vp2x - 140, pt.x));
+        P.horizonY = Math.max(100, Math.min(620, pt.y));
+      } else if (labDrag.kind === 'vp2') {
+        P.vp2x = Math.min(580, Math.max(P.vp1x + 140, pt.x));
+        P.horizonY = Math.max(100, Math.min(620, pt.y));
+      } else if (labDrag.kind === 'horizon') {
+        P.horizonY = Math.max(100, Math.min(620, pt.y));
+      } else if (labDrag.kind === 'box') {
+        labDrag.box.cx = Math.max(70, Math.min(530, pt.x - labDrag.ox));
+        labDrag.box.cy = Math.max(70, Math.min(650, pt.y - labDrag.oy));
+      }
+      const hp = Math.round((P.horizonY / 720) * 100);
+      $('psHor').value = hp; $('psHorV').textContent = `${hp}%`;
+      renderLabCanvas();
+    }
+  });
+  window.addEventListener('pointerup', () => { labDrag = null; });
+
+  // Lab Panel Controls Wiring
+  document.querySelectorAll('#loomisPresets button').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('#loomisPresets button').forEach((x) => x.classList.toggle('on', x === b));
+      const [y, p, r] = b.dataset.ang.split(',').map(Number);
+      setLoomisAngles(y, p, r);
+    };
+  });
+  $('lmYaw').oninput   = (e) => { S.loomis.yaw = +e.target.value; $('lmYawV').textContent = `${S.loomis.yaw}°`; renderLabCanvas(); };
+  $('lmPitch').oninput = (e) => { S.loomis.pitch = +e.target.value; $('lmPitchV').textContent = `${S.loomis.pitch}°`; renderLabCanvas(); };
+  $('lmRoll').oninput  = (e) => { S.loomis.roll = +e.target.value; $('lmRollV').textContent = `${S.loomis.roll}°`; renderLabCanvas(); };
+  $('lmLight').oninput = (e) => { S.loomis.light = +e.target.value; $('lmLightV').textContent = `${S.loomis.light}°`; renderLabCanvas(); };
+  $('lmAnime').onchange    = (e) => { S.loomis.anime = e.target.checked; renderLabCanvas(); };
+  $('lmFeatures').onchange = (e) => { S.loomis.features = e.target.checked; renderLabCanvas(); };
+  $('lmShade').onchange    = (e) => { S.loomis.shade = e.target.checked; renderLabCanvas(); };
+  $('lmBack').onchange     = (e) => { S.loomis.back = e.target.checked; renderLabCanvas(); };
+
+  document.querySelectorAll('#perspType button').forEach((b) => {
+    b.onclick = () => setPerspType(b.dataset.pt);
+  });
+  $('psHor').oninput  = (e) => { S.persp.horizonY = (+e.target.value / 100) * 720; $('psHorV').textContent = `${e.target.value}%`; renderLabCanvas(); };
+  $('psSize').oninput = (e) => { S.persp.size = +e.target.value / 100; $('psSizeV').textContent = `${e.target.value}%`; renderLabCanvas(); };
+  $('psRays').onchange  = (e) => { S.persp.rays = e.target.checked; renderLabCanvas(); };
+  $('psXray').onchange  = (e) => { S.persp.xray = e.target.checked; renderLabCanvas(); };
+  $('psHatch').onchange = (e) => { S.persp.hatch = e.target.checked; renderLabCanvas(); };
+  $('psAddBox').onclick = addPerspBox;
+  $('psReset').onclick  = resetPersp;
   vp.addEventListener('pointerup', () => { dragging = false; });
   vp.addEventListener('pointermove', (e) => {
     if (dragging) {

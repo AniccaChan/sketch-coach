@@ -34,8 +34,9 @@ def main():
         if os.path.isfile(p):
             js_inlined = js_inlined.replace(f"'{rel}'", repr(img_to_data_uri(p)))
 
-    out_html = html.replace('<link rel="stylesheet" href="styles.css?v=3">', f'<style>\n{css}\n</style>')
-    out_html = out_html.replace('<script src="app.js?v=4"></script>', f'<script>\n{js_inlined}\n</script>')
+    import re
+    out_html = re.sub(r'<link rel="stylesheet" href="styles\.css[^"]*">', lambda _: f'<style>\n{css}\n</style>', html)
+    out_html = re.sub(r'<script src="app\.js[^"]*"></script>', lambda _: f'<script>\n{js_inlined}\n</script>', out_html)
 
     out_path = os.path.join(BASE, 'SketchCoach-Offline.html')
     with open(out_path, 'w', encoding='utf-8') as f:
