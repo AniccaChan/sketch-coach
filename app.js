@@ -668,13 +668,14 @@ const LESSONS = [
     hatchUnderlay: true,
     title: '入門全身：正面自然站姿（零門檻）',
     tag: '入門全身 ★☆☆・Erin 同款',
-    sub: '5 頭身正面 A 字站姿＋Erin 鋼筆完稿，可透視疊圖一步步學',
+    sub: '5 頭身正面 A 字站姿，六步驟無痛從火柴人一路畫到 Erin 完稿',
     steps: [
-      { name: '1. 對稱中軸＆火柴人', layers: { guide: true,  struct: false, ink: false, hatch: false }, tip: '先畫正中央鉛垂線＋5 頭身橫線，左右對稱點出肩、肘、手、膝、腳關節', sub: '雙手自然微張成「A 字」不重疊身體，是新手最容易抓準比例的姿勢！' },
-      { name: '2. 幾何方塊素體',     layers: { guide: true,  struct: true,  ink: false, hatch: false }, tip: '用最簡單的幾何圖形套上去：圓頭、梯形上身、倒梯形骨盆、直圓柱四肢', sub: '把身體當成「積木」來拼，先不管衣服與頭髮，確認左右粗細對稱即可。' },
-      { name: '3. 簡化服裝輪廓',     layers: { guide: false, struct: true,  ink: true,  hatch: false }, tip: '在素體外圍畫出頭髮外型、短袖圓領上衣、A 字百褶裙、長襪與瑪麗珍鞋', sub: '裙襬像小梯形自然外張，領口順著脖子畫弧線，線條越俐落越耐看！' },
-      { name: '4. 對照 Erin 鋼筆完稿', layers: { guide: false, struct: false, ink: false, hatch: true }, tip: '開啟完整 Erin 正面 A 字站姿鋼筆完稿，對照細節、百褶裙排線與眼神高光！', sub: '也可以把右側「排線陰影層」透明度調淡，同時開骨架層當描圖透寫台使用。' },
-      { name: '5. 透視疊圖檢視',     layers: { guide: true,  struct: true,  ink: false, hatch: true }, tip: '骨架＋幾何素體直接疊在 Erin 完稿上，一眼看懂正面對稱與衣服包覆關係！', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
+      { name: '1. 對稱中軸＆火柴人', layers: { guide: true,  struct: false, ink: false, lineart: false, hatch: false }, tip: '先畫正中央鉛垂線＋5 頭身橫線，左右對稱點出肩、肘、手、膝、腳關節', sub: '雙手自然微張成「A 字」不重疊身體，是新手最容易抓準比例的姿勢！' },
+      { name: '2. 幾何方塊素體',     layers: { guide: true,  struct: true,  ink: false, lineart: false, hatch: false }, tip: '用最簡單的幾何圖形套上去：圓頭、梯形上身、倒梯形骨盆、直圓柱四肢', sub: '把身體當成「積木」來拼，先不管衣服與頭髮，確認左右粗細對稱即可。' },
+      { name: '3. 簡化服裝＆五官起型', layers: { guide: false, struct: true,  ink: true,  lineart: false, hatch: false }, tip: '在素體外圍畫出頭髮大外型、瀏海分塊、手臂與連指手、T 恤與 A 字裙輪廓', sub: '這一步先把「衣服包在身體外面」的大剪影與雙眼位置定出來，不用急著畫細捲髮！' },
+      { name: '4. 細化純線稿（去陰影）', layers: { guide: false, struct: false, ink: false, lineart: true,  hatch: false }, tip: '進階細化：把髮束捲度、雙眼瞳孔、領口蝴蝶結、手指與百褶裙線條畫乾淨（先不塗陰影！）', sub: '只看純線稿對照，先把所有結構線畫準；也可勾選右側「結構幾何層」疊圖核對。' },
+      { name: '5. 鋼筆排線完稿（Erin）', layers: { guide: false, struct: false, ink: false, lineart: false, hatch: true  }, tip: '最後加上 45° 排線陰影、百褶裙暗面、微粉腮紅、眼眸漸層與腳下投影完成！', sub: '對比第 4 步與第 5 步，你會發現完稿感其實只差「重點排線＋留白」！' },
+      { name: '6. 透視疊圖檢視',     layers: { guide: true,  struct: true,  ink: false, lineart: false, hatch: true  }, tip: '骨架＋幾何素體直接疊在 Erin 完稿上，一眼看懂正面對稱與衣服包覆關係！', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
     ],
     svg: {
       guide: `
@@ -723,18 +724,33 @@ const LESSONS = [
         <path d="M 308 420 L 312 524 L 315 648 M 352 420 L 343 524 L 335 648" fill="none" stroke="#9b72d6" stroke-width="1.8"/>
       `,
       ink: `
-        <!-- Simplified Clothing & Hair Silhouette Over Mannequin -->
+        <!-- Hair Mass, Bangs Block & Cute Elf Ears -->
         <path d="M 248 118 L 230 124 L 247 134 M 352 118 L 370 124 L 353 134" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linejoin="round"/>
         <path d="M 244 176 C 232 136, 236 68, 272 48 C 288 42, 312 42, 328 48 C 364 68, 368 136, 356 176 C 364 194, 348 202, 336 194 M 244 176 C 236 194, 252 202, 264 194" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linecap="round"/>
-        <!-- Short-Sleeve T-Shirt & Collar Ribbon -->
-        <path d="M 282 204 Q 300 220 318 204 M 282 204 L 244 210 L 214 274 L 244 286 L 254 260 L 256 318 Q 300 322 344 318 L 346 260 L 356 286 L 386 274 L 356 210 L 318 204" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- A-line Pleated Skirt -->
-        <path d="M 256 318 L 218 446 Q 300 458 382 446 L 344 318" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
-        ${[246,272,300,328,354].map(x => `<line x1="${x}" y1="326" x2="${x + (x-300)*0.24}" y2="448" stroke="#1e1b22" stroke-width="1.3" opacity="0.8"/>`).join('')}
+        <!-- Simple Bangs & Face Contour + Eye/Mouth Placement -->
+        <path d="M 254 114 Q 272 86 286 112 Q 302 82 314 112 Q 328 86 346 114" fill="none" stroke="#1e1b22" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 256 116 C 256 146, 276 167, 300 170 C 324 167, 344 146, 344 116" fill="none" stroke="#1e1b22" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M 265 123 Q 276 116 288 123 M 312 123 Q 324 116 335 123" fill="none" stroke="#1e1b22" stroke-width="2.3" stroke-linecap="round"/>
+        <ellipse cx="277" cy="128" rx="6" ry="6.5" fill="none" stroke="#1e1b22" stroke-width="1.5"/>
+        <ellipse cx="323" cy="128" rx="6" ry="6.5" fill="none" stroke="#1e1b22" stroke-width="1.5"/>
+        <path d="M 299 140 L 301 142 M 292 153 Q 300 158 308 153" fill="none" stroke="#1e1b22" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Neck, Short-Sleeve T-Shirt & Collar Ribbon -->
+        <path d="M 288 170 L 286 204 M 312 170 L 314 204" fill="none" stroke="#1e1b22" stroke-width="1.9"/>
+        <path d="M 282 204 Q 300 220 318 204 M 294 218 L 284 228 L 296 226 Z M 306 218 L 316 228 L 304 226 Z" fill="none" stroke="#1e1b22" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M 282 204 L 244 210 L 214 274 L 244 286 L 254 260 L 256 318 Q 300 322 344 318 L 346 260 L 356 286 L 386 274 L 356 210 L 318 204" fill="none" stroke="#1e1b22" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Arms & Simplified Mitten Hands -->
+        <path d="M 222 278 L 194 382 C 180 398, 174 416, 182 422 C 190 426, 200 412, 206 396 L 242 285" fill="none" stroke="#1e1b22" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 378 278 L 406 382 C 420 398, 426 416, 418 422 C 410 426, 400 412, 394 396 L 358 285" fill="none" stroke="#1e1b22" stroke-width="2" stroke-linejoin="round"/>
+        <!-- A-line Pleated Skirt & Waistband -->
+        <path d="M 256 318 L 218 446 Q 300 458 382 446 L 344 318 M 254 328 Q 300 333 346 328" fill="none" stroke="#1e1b22" stroke-width="2.1" stroke-linejoin="round"/>
+        ${[246,272,300,328,354].map(x => `<line x1="${x}" y1="330" x2="${x + (x-300)*0.24}" y2="448" stroke="#1e1b22" stroke-width="1.3" opacity="0.8"/>`).join('')}
         <!-- Legs, Knee-High Socks & Mary-Jane Shoes -->
         <path d="M 248 448 C 252 486, 256 512, 257 528 L 265 648 C 255 664, 254 694, 275 696 C 294 696, 294 664, 286 648 L 288 528 C 291 504, 294 476, 294 452" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
         <path d="M 306 452 C 306 476, 309 504, 312 528 L 314 648 C 306 664, 306 696, 325 696 C 346 694, 345 664, 335 648 L 343 528 C 344 512, 348 486, 352 448" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
-        <path d="M 254 551 Q 272 558 289 551 M 311 551 Q 328 558 346 551" fill="none" stroke="#1e1b22" stroke-width="1.7"/>
+        <path d="M 254 551 Q 272 558 289 551 M 311 551 Q 328 558 346 551 M 260 664 Q 275 656 290 664 M 310 664 Q 325 656 340 664" fill="none" stroke="#1e1b22" stroke-width="1.6"/>
+      `,
+      lineart: `
+        <image href="assets/beginner_apose_erin_lineart.jpg" x="30" y="0" width="540" height="720" preserveAspectRatio="xMidYMid meet"/>
       `,
       hatch: `
         <image href="assets/beginner_apose_erin.jpg" x="30" y="0" width="540" height="720" preserveAspectRatio="xMidYMid meet"/>
@@ -744,15 +760,16 @@ const LESSONS = [
   {
     id: 'anime_fullbody',
     hatchUnderlay: true,
-    title: '少女全身四步驟（起型→骨架→素體→服裝）',
+    title: '少女全身步驟拆解（3/4 站姿 Erin）',
     tag: '全身教學・Erin 同款',
-    sub: '可透視對照 Erin 全身完稿，一步步學比例、骨架與衣服',
+    sub: '可從骨架→素體→簡化輪廓→去陰影純線稿→Erin 完稿逐步練習',
     steps: [
-      { name: '1. 比例＆火柴人骨架', layers: { guide: true,  struct: false, ink: false, hatch: false }, tip: '先定 5.5 頭身比例線與火柴人骨架（頭、肩線、胸腔、骨盆、關節圓點）', sub: '注意肩線與骨盆線微呈反向傾斜，站姿才會自然生動不僵硬！' },
-      { name: '2. 幾何圓柱起型',     layers: { guide: true,  struct: true,  ink: false, hatch: false }, tip: '套上 Loomis 頭球、胸腔橢圓、骨盆梯形與圓柱狀四肢，建立全身體積', sub: '還沒穿衣服前先把大腿、小腿與手臂的粗細收斂畫順。' },
-      { name: '3. 服裝輪廓＆衣褶',   layers: { guide: false, struct: true,  ink: true,  hatch: false }, tip: '在素體外圍畫出寬鬆露肩針織衫、A 字百褶裙、長襪與瑪麗珍鞋', sub: '記住衣服要「包在身體外面」留出寬鬆空隙，袖口與腰際微微垂墜。' },
-      { name: '4. 對照 Erin 鋼筆完稿', layers: { guide: false, struct: false, ink: false, hatch: true }, tip: '開啟完整 Erin 鋼筆完稿對照細節，加上百褶裙排線與眼頰微粉點綴', sub: '也可以把右側「排線陰影層」透明度拉到 35% 並同時勾選骨架層，直接 X 光透視對照！' },
-      { name: '透視疊圖檢視',         layers: { guide: true,  struct: true,  ink: false, hatch: true }, tip: '骨架＋幾何素體直接疊在 Erin 完稿上，一眼看懂衣服與人體的對應關係！', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
+      { name: '1. 比例＆火柴人骨架', layers: { guide: true,  struct: false, ink: false, lineart: false, hatch: false }, tip: '先定 5.5 頭身比例線與火柴人骨架（頭、肩線、胸腔、骨盆、關節圓點）', sub: '注意肩線與骨盆線微呈反向傾斜，站姿才會自然生動不僵硬！' },
+      { name: '2. 幾何圓柱起型',     layers: { guide: true,  struct: true,  ink: false, lineart: false, hatch: false }, tip: '套上 Loomis 頭球、胸腔橢圓、骨盆梯形與圓柱狀四肢，建立全身體積', sub: '還沒穿衣服前先把大腿、小腿與手臂的粗細收斂畫順。' },
+      { name: '3. 服裝輪廓＆大外型', layers: { guide: false, struct: true,  ink: true,  lineart: false, hatch: false }, tip: '在素體外圍畫出寬鬆露肩針織衫、A 字百褶裙、長襪與瑪麗珍鞋大剪影', sub: '記住衣服要「包在身體外面」留出寬鬆空隙，袖口與腰際微微垂墜。' },
+      { name: '4. 細化純線稿（去陰影）', layers: { guide: false, struct: false, ink: false, lineart: true,  hatch: false }, tip: '進階細化：描繪波浪捲髮、眼神表情、交疊雙手與針織衫衣褶（先不塗陰影！）', sub: '去陰影純線稿幫你專心看清線條走向，不會被暗面排線干擾。' },
+      { name: '5. 鋼筆排線完稿（Erin）', layers: { guide: false, struct: false, ink: false, lineart: false, hatch: true  }, tip: '最後加上百褶裙排線、袖口暗部、眼眸色彩與微粉腮紅點綴完成！', sub: '對比第 4 步與第 5 步，一眼看懂排線怎麼讓平面線稿變立體。' },
+      { name: '6. 透視疊圖檢視',     layers: { guide: true,  struct: true,  ink: false, lineart: false, hatch: true  }, tip: '骨架＋幾何素體直接疊在 Erin 完稿上，一眼看懂衣服與人體的對應關係！', sub: '可自由調整右側各圖層透明度，照著紙上一步步拆解練習。' },
     ],
     svg: {
       guide: `
@@ -809,6 +826,9 @@ const LESSONS = [
         <path d="M 294 454 C 296 492, 304 528, 308 556 L 312 658 C 292 676, 276 692, 290 698 C 306 704, 336 686, 344 666 L 336 552 C 336 520, 344 486, 346 448" fill="none" stroke="#1e1b22" stroke-width="2.1"/>
         <path d="M 266 556 Q 282 562 296 556 M 306 560 Q 322 566 338 558" fill="none" stroke="#1e1b22" stroke-width="1.7"/>
       `,
+      lineart: `
+        <image href="assets/beginner_fullbody_erin_lineart.jpg" x="30" y="0" width="540" height="720" preserveAspectRatio="xMidYMid meet"/>
+      `,
       hatch: `
         <image href="assets/beginner_fullbody_erin.jpg" x="30" y="0" width="540" height="720" preserveAspectRatio="xMidYMid meet"/>
       `,
@@ -845,7 +865,7 @@ const S = {
   mode: 'drills',       // 'drills' | 'lessons' | 'reference'
   itemId: DRILLS[0].id,
   stepIdx: 4,           // 0..4 (4 = all layers)
-  layers: { guide: true, struct: true, ink: true, hatch: true },
+  layers: { guide: true, struct: true, ink: true, lineart: false, hatch: true },
   op:     { guide: 85,   struct: 90,   ink: 100,  hatch: 95 },
   flowOn: true,
   grid:   'thirds',
@@ -1056,6 +1076,7 @@ function renderVectorItem(item) {
 
   svg.innerHTML = item.hatchUnderlay ? `
     <g id="layer-hatch">${item.svg.hatch}</g>
+    ${item.svg.lineart ? `<g id="layer-lineart">${item.svg.lineart}</g>` : ''}
     <g id="layer-guide">${item.svg.guide}</g>
     <g id="layer-struct">${item.svg.struct}</g>
     <g id="layer-ink">${item.svg.ink}</g>
@@ -1085,6 +1106,7 @@ function renderVectorItem(item) {
 function applyStep(item, idx) {
   S.stepIdx = idx;
   const st = item.steps[idx];
+  S.layers.lineart = !!st.layers.lineart;
   for (const k of ['guide', 'struct', 'ink', 'hatch']) {
     S.layers[k] = !!st.layers[k];
     const cap = k[0].toUpperCase() + k.slice(1);
@@ -1102,6 +1124,11 @@ function applyVectorLayerStyles() {
     if (!g) continue;
     g.style.display = S.layers[k] ? '' : 'none';
     g.style.opacity = String(S.op[k] / 100);
+  }
+  const gl = document.getElementById('layer-lineart');
+  if (gl) {
+    gl.style.display = S.layers.lineart ? '' : 'none';
+    gl.style.opacity = String(S.op.ink / 100);
   }
   document.querySelectorAll('#vectorStage .flow-anim').forEach((el) => {
     el.style.animationPlayState = S.flowOn ? 'running' : 'paused';
@@ -1745,12 +1772,8 @@ function selectItem(id) {
   } else if (S.mode === 'lab') {
     loadLabItem(item);
   } else {
-    S.stepIdx = 4;
-    for (const k of ['guide', 'struct', 'ink', 'hatch']) {
-      S.layers[k] = true;
-      $('chk' + k[0].toUpperCase() + k.slice(1)).checked = true;
-    }
     renderVectorItem(item);
+    applyStep(item, item.steps.length - 1);
   }
 }
 
