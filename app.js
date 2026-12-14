@@ -663,12 +663,13 @@ const LESSONS = [
       `,
     },
   },
+  ...(window.ASSEMBLY_LESSONS || []),
   {
     id: 'anime_fullbody_simple',
     hatchUnderlay: true,
-    title: '入門全身：正面自然站姿（零門檻）',
-    tag: '入門全身 ★☆☆・Erin 同款',
-    sub: '5 頭身正面 A 字站姿，六步驟無痛從火柴人一路畫到 Erin 完稿',
+    title: '總組裝 ⑥：正面全身合體（Erin A 字站姿）',
+    tag: '部位組裝 6/6・全身總合體',
+    sub: '把剛才練完的「臉→頸肩→雙臂→百褶裙→腿鞋」一步步組合成完整全身！',
     steps: [
       { name: '1. 對稱中軸＆火柴人', layers: { guide: true,  struct: false, ink: false, lineart: false, hatch: false }, tip: '先畫正中央鉛垂線＋5 頭身橫線，左右對稱點出肩、肘、手、膝、腳關節', sub: '雙手自然微張成「A 字」不重疊身體，是新手最容易抓準比例的姿勢！' },
       { name: '2. 幾何方塊素體',     layers: { guide: true,  struct: true,  ink: false, lineart: false, hatch: false }, tip: '用最簡單的幾何圖形套上去：圓頭、梯形上身、倒梯形骨盆、直圓柱四肢', sub: '把身體當成「積木」來拼，先不管衣服與頭髮，確認左右粗細對稱即可。' },
@@ -962,7 +963,9 @@ function renderList() {
   const groupLabel = (it, idx) => {
     if (S.mode === 'lessons') {
       if (idx === 0) return '頭像、五官與材質';
-      if (idx === 5) return '全身比例、姿勢與手部';
+      if (it.id === 'anime_chibi') return '全身基礎與手部';
+      if (it.id === 'asm_face') return '🧩 Erin 全身・分部位組裝流程（6 課連貫）';
+      if (it.id === 'anime_fullbody') return '進階全身挑戰';
     }
     if (S.mode === 'reference') {
       if (idx === 0) return '入門臨摹 ★☆☆';
@@ -1098,6 +1101,13 @@ function renderVectorItem(item) {
     b.onclick = () => applyStep(item, idx);
     pills.appendChild(b);
   });
+  if (item.nextLessonId) {
+    const nb = document.createElement('button');
+    nb.textContent = item.nextLabel || '下一部位 →';
+    nb.style.cssText = 'border-color:rgba(224,122,154,0.55);color:#ffd5e5;background:rgba(224,122,154,0.14);font-weight:600;';
+    nb.onclick = () => selectItem(item.nextLessonId);
+    pills.appendChild(nb);
+  }
   const curStep = item.steps[S.stepIdx] || item.steps[item.steps.length - 1];
   $('coachTip').textContent = curStep.tip;
   $('coachSub').textContent = curStep.sub;
